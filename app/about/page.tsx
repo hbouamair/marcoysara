@@ -144,7 +144,7 @@ export default function AboutPage() {
               The <span className="text-gradient">Journey</span>
             </h2>
             <p className="text-xl text-gray-300 leading-relaxed">
-              What started as a shared passion for music and movement has evolved into a global mission to redefine how bachata is taught, felt, and experienced. Marco & Sara have traveled the world, not just to perform, but to connect—to share their philosophy that dance is more than steps, it's a conversation with music, with your partner, and with yourself.
+              What started as a shared passion for music and movement has evolved into a global mission to redefine how bachata is taught, felt, and experienced. Marco & Sara have traveled the world, not just to perform, but to connect—to share their philosophy that dance is more than steps, it&apos;s a conversation with music, with your partner, and with yourself.
             </p>
           </div>
 
