@@ -218,17 +218,17 @@ export default function AboutPage() {
               </h3>
 
               <p className="text-lg text-gray-300 leading-relaxed">
-                Sara brings a unique blend of classical dance training and bachata sensuality to create a style that's both technically precise and emotionally captivating. With a background in contemporary and ballet, she's revolutionized the way ladies' styling is taught, emphasizing fluidity, grace, and musical interpretation.
+                Sara brings a unique blend of classical dance training and bachata sensuality to create a style that&apos;s both technically precise and emotionally captivating. With a background in contemporary and ballet, she&apos;s revolutionized the way ladies&apos; styling is taught, emphasizing fluidity, grace, and musical interpretation.
               </p>
 
               <p className="text-lg text-gray-300 leading-relaxed">
-                Known for her ability to break down complex movements into digestible techniques, Sara has become one of the most sought-after female instructors in the bachata world. Her "Niveles" choreographies have inspired thousands of dancers to push their creative boundaries.
+                Known for her ability to break down complex movements into digestible techniques, Sara has become one of the most sought-after female instructors in the bachata world. Her &ldquo;Niveles&rdquo; choreographies have inspired thousands of dancers to push their creative boundaries.
               </p>
 
               <div className="space-y-3 pt-4">
                 <div className="flex items-center space-x-3">
                   <Star className="w-5 h-5 text-amber-400" fill="currentColor" />
-                  <span className="text-white font-semibold">Specializes in Ladies' Styling & Musicality</span>
+                  <span className="text-white font-semibold">Specializes in Ladies&apos; Styling & Musicality</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Star className="w-5 h-5 text-amber-400" fill="currentColor" />
@@ -259,7 +259,7 @@ export default function AboutPage() {
               </h3>
 
               <p className="text-lg text-gray-300 leading-relaxed">
-                Marco Espejo is a powerhouse of creativity and technical mastery. His background in various dance styles, combined with his deep understanding of musicality, has made him one of the most innovative choreographers in the bachata scene. Marco's teaching style is dynamic, energetic, and always evolving.
+                Marco Espejo is a powerhouse of creativity and technical mastery. His background in various dance styles, combined with his deep understanding of musicality, has made him one of the most innovative choreographers in the bachata scene. Marco&apos;s teaching style is dynamic, energetic, and always evolving.
               </p>
 
               <p className="text-lg text-gray-300 leading-relaxed">
@@ -314,7 +314,7 @@ export default function AboutPage() {
               Our <span className="text-gradient">Philosophy</span>
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              More than just teaching steps, we're cultivating artists who understand the deeper language of dance.
+              More than just teaching steps, we&apos;re cultivating artists who understand the deeper language of dance.
             </p>
           </div>
 

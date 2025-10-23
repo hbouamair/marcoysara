@@ -260,7 +260,7 @@ export default function PartnerworkPage() {
             <div className="space-y-8">
               <div>
                 <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                  What You'll <span className="text-gradient">Learn</span>
+                  What You&apos;ll <span className="text-gradient">Learn</span>
                 </h2>
                 <p className="text-xl text-gray-300">
                   Comprehensive partnerwork training designed for intermediate to advanced dancers
@@ -305,7 +305,7 @@ export default function PartnerworkPage() {
               Upcoming <span className="text-gradient">Classes</span>
             </h2>
             <p className="text-xl text-gray-300">
-              Preview what's coming next in our partnerwork curriculum
+              Preview what&apos;s coming next in our partnerwork curriculum
             </p>
           </div>
 
@@ -381,7 +381,7 @@ export default function PartnerworkPage() {
                     <Star key={i} className="w-5 h-5 text-amber-400" fill="currentColor" />
                   ))}
                 </div>
-                <p className="text-gray-300 mb-6 leading-relaxed">"{testimonial.text}"</p>
+                <p className="text-gray-300 mb-6 leading-relaxed">&ldquo;{testimonial.text}&rdquo;</p>
                 <div>
                   <p className="text-white font-bold">{testimonial.name}</p>
                   <p className="text-gray-400 text-sm flex items-center space-x-1">
@@ -492,7 +492,7 @@ export default function PartnerworkPage() {
               Frequently Asked <span className="text-gradient">Questions</span>
             </h2>
             <p className="text-xl text-gray-300">
-              Have questions? We've got answers
+              Have questions? We&apos;ve got answers
             </p>
           </div>
 

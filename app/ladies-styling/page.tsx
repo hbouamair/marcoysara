@@ -91,7 +91,7 @@ export default function LadiesStylingPage() {
             </h1>
 
             <p className="text-xl md:text-2xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
-              Get inspired by the "Bachata Lady Style Queen" and learn her technique, musicality, fluidity and style step by step.
+              Get inspired by the &ldquo;Bachata Lady Style Queen&rdquo; and learn her technique, musicality, fluidity and style step by step.
             </p>
 
             <div className="flex items-center justify-center space-x-4 pt-6">
@@ -186,7 +186,7 @@ export default function LadiesStylingPage() {
 
             {/* Content overlay on the right (black space area) */}
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2">
-              {/* Empty column for Sara's image area on the left */}
+              {/* Empty column for Sara&apos;s image area on the left */}
               <div className="hidden lg:block min-h-[600px]"></div>
               
               <div className="p-12 lg:p-16 space-y-6 bg-gradient-to-l from-black/95 via-black/90 to-transparent backdrop-blur-sm">
@@ -238,7 +238,7 @@ export default function LadiesStylingPage() {
             {/* Class Structure */}
             <div className="space-y-6">
               <h3 className="text-3xl font-black text-white mb-8">Class Structure</h3>
-              <p className="text-gray-300 mb-6">Each week I'll work on specific themes:</p>
+              <p className="text-gray-300 mb-6">Each week I&apos;ll work on specific themes:</p>
               {classStructure.map((item, index) => (
                 <div key={index} className="flex items-start space-x-4 p-6 bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-pink-500/20 hover:border-pink-500/50 transition-all duration-300">
                   <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -270,7 +270,7 @@ export default function LadiesStylingPage() {
                 </div>
                 <h3 className="text-2xl font-black text-white mb-4">Rewind and Rewatch</h3>
                 <p className="text-gray-300">
-                  Unlimited amount of practice. Head to your catalog to find all the classes. You'll never be out of Bachata practice videos to choose from.
+                  Unlimited amount of practice. Head to your catalog to find all the classes. You&apos;ll never be out of Bachata practice videos to choose from.
                 </p>
               </div>
 
@@ -415,7 +415,7 @@ export default function LadiesStylingPage() {
             </h2>
 
             <p className="text-2xl text-gray-300 leading-relaxed">
-              Everyone should have access to the world's greatest Bachata instructor.
+              Everyone should have access to the world&apos;s greatest Bachata instructor.
             </p>
 
             <Link

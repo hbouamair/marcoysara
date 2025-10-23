@@ -82,7 +82,7 @@ export default function Footer() {
                   href="/mens-styling"
                   className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
                 >
-                  Men's Styling
+                  Men&apos;s Styling
                 </Link>
               </li>
               <li>
@@ -90,7 +90,7 @@ export default function Footer() {
                   href="/ladies-styling"
                   className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
                 >
-                  Lady's Styling
+                  Lady&apos;s Styling
                 </Link>
               </li>
               <li>

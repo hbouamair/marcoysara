@@ -101,7 +101,7 @@ export default function Testimonials() {
 
                     {/* Testimonial Text */}
                     <p className="text-lg md:text-xl text-white leading-relaxed mb-8">
-                      "{testimonial.text}"
+                      &ldquo;{testimonial.text}&rdquo;
                     </p>
 
                     {/* Author */}

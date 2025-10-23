@@ -148,7 +148,7 @@ export default function SignInPage() {
 
           {/* Sign Up Link */}
           <p className="text-center text-gray-400 mt-8">
-            Don't have an account?{' '}
+            Don&apos;t have an account?{' '}
             <Link href="/join" className="text-pink-400 hover:text-pink-300 font-semibold transition-colors duration-300">
               Join Now
             </Link>

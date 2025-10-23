@@ -25,7 +25,7 @@ export default function MensStylingPage() {
     },
     {
       title: "Musicality",
-      description: "Express musicality through men's styling",
+      description: "Express musicality through men&apos;s styling",
       icon: Music,
       image: "/marco-styling-pose.jpg",
       color: "from-stone-500 to-amber-600"
@@ -56,7 +56,7 @@ export default function MensStylingPage() {
         <div className="absolute inset-0">
           <Image
             src="/category-marco.jpg"
-            alt="Marco Espejo Men's Styling"
+            alt="Marco Espejo Men&apos;s Styling"
             fill
             className="object-cover"
             style={{ objectPosition: '50% 30%' }}
@@ -86,12 +86,12 @@ export default function MensStylingPage() {
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] tracking-tight max-w-5xl mx-auto px-4">
               Learn to Dance<br className="hidden sm:block"/>
-              <span className="text-gradient"> Bachata Men's Styling</span><br className="hidden sm:block"/>
+              <span className="text-gradient"> Bachata Men&apos;s Styling</span><br className="hidden sm:block"/>
               <span className="block sm:inline"> with Marco Espejo</span>
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 leading-relaxed max-w-3xl mx-auto px-4">
-              Master masculine energy, powerful movement, and stage presence with Marco's signature style and technique.
+              Master masculine energy, powerful movement, and stage presence with Marco&apos;s signature style and technique.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 sm:pt-6 px-4">
@@ -119,10 +119,10 @@ export default function MensStylingPage() {
         <div className="container mx-auto px-6">
           <div className="text-center mb-16 sm:mb-20 px-4">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">
-              Explore <span className="text-gradient">Men's Styling</span> Content
+              Explore <span className="text-gradient">Men&apos;s Styling</span> Content
             </h2>
             <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto">
-              Master masculine movement, powerful styling, and stage presence with Marco's comprehensive training program.
+              Master masculine movement, powerful styling, and stage presence with Marco&apos;s comprehensive training program.
             </p>
           </div>
 
@@ -174,10 +174,10 @@ export default function MensStylingPage() {
         <div className="container mx-auto px-6">
           <div className="text-center mb-16 sm:mb-20 px-4">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">
-              Ready to <span className="text-gradient">Level Up</span> Your Men's Styling?
+              Ready to <span className="text-gradient">Level Up</span> Your Men&apos;s Styling?
             </h2>
             <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto">
-              Join thousands of men worldwide mastering bachata styling with Marco's proven methodology.
+              Join thousands of men worldwide mastering bachata styling with Marco&apos;s proven methodology.
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export default function MensStylingPage() {
                 </div>
                 <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white mb-3 sm:mb-4">Complete Library</h3>
                 <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-                  Access Marco's full catalog including choreographies, technique breakdowns, and performance tips.
+                  Access Marco&apos;s full catalog including choreographies, technique breakdowns, and performance tips.
                 </p>
               </div>
             </div>
@@ -254,7 +254,7 @@ export default function MensStylingPage() {
             <div className="relative group">
               <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl sm:rounded-3xl border-2 border-amber-500/30 hover:border-amber-500 transition-all duration-300 p-5 sm:p-6 md:p-8 transform hover:-translate-y-2">
                 <div className="text-center mb-8">
-                  <h3 className="text-2xl sm:text-3xl font-black text-white mb-4">Men's Styling Monthly</h3>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white mb-4">Men&apos;s Styling Monthly</h3>
                   <div className="flex items-end justify-center space-x-2 mb-4">
                     <span className="text-5xl sm:text-6xl font-black text-gradient">30€</span>
                   </div>
@@ -302,7 +302,7 @@ export default function MensStylingPage() {
                 </div>
 
                 <div className="text-center mb-8 mt-4">
-                  <h3 className="text-2xl sm:text-3xl font-black text-white mb-4">Men's Styling Biannual</h3>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white mb-4">Men&apos;s Styling Biannual</h3>
                   <p className="text-gray-400 text-sm mb-4">(6 months)</p>
                   <div className="flex items-end justify-center space-x-2 mb-4">
                     <span className="text-5xl sm:text-6xl font-black text-gradient">159€</span>
@@ -357,12 +357,12 @@ export default function MensStylingPage() {
             className="max-w-4xl mx-auto space-y-8"
           >
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white px-4">
-              Master <span className="text-gradient">Men's Styling</span><br/>
+              Master <span className="text-gradient">Men&apos;s Styling</span><br/>
               With Marco Espejo
             </h2>
 
             <p className="text-xl sm:text-2xl text-gray-300 leading-relaxed px-4">
-              Join thousands of men learning powerful, masculine bachata styling from one of the world's best.
+              Join thousands of men learning powerful, masculine bachata styling from one of the world&apos;s best.
             </p>
 
             <Link

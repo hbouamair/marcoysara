@@ -72,14 +72,14 @@ export default function Header() {
                     className="flex items-center space-x-3 px-4 py-3 text-white hover:bg-gradient-to-r hover:from-amber-500/20 hover:to-orange-500/20 hover:text-amber-400 transition-all duration-300 rounded-xl group/item"
                   >
                     <div className="w-2 h-2 bg-amber-500 rounded-full opacity-0 group-hover/item:opacity-100 transition-opacity duration-300"></div>
-                    <span className="font-semibold text-sm">Men's Styling</span>
+                      <span className="font-semibold text-sm">Men&apos;s Styling</span>
                   </Link>
                   <Link
                     href="/ladies-styling"
                     className="flex items-center space-x-3 px-4 py-3 text-white hover:bg-gradient-to-r hover:from-amber-500/20 hover:to-orange-500/20 hover:text-amber-400 transition-all duration-300 rounded-xl group/item"
                   >
                     <div className="w-2 h-2 bg-amber-500 rounded-full opacity-0 group-hover/item:opacity-100 transition-opacity duration-300"></div>
-                    <span className="font-semibold text-sm">Lady's Styling</span>
+                      <span className="font-semibold text-sm">Lady&apos;s Styling</span>
                   </Link>
                   <Link
                     href="/musicality"
@@ -173,14 +173,14 @@ export default function Header() {
                   className="block px-4 py-3 text-white hover:text-amber-400 hover:bg-gradient-to-r hover:from-amber-500/10 hover:to-orange-500/10 rounded-xl transition-all duration-300"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Men's Styling
+                    Men&apos;s Styling
                 </Link>
                 <Link
                   href="/ladies-styling"
                   className="block px-4 py-3 text-white hover:text-amber-400 hover:bg-gradient-to-r hover:from-amber-500/10 hover:to-orange-500/10 rounded-xl transition-all duration-300"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Lady's Styling
+                  Lady&apos;s Styling
                 </Link>
                 <Link
                   href="/musicality"
