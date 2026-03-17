@@ -497,7 +497,6 @@ export default function CatalogPage() {
     return matchesCategory && matchesLevel && matchesSearch;
   });
 
-  // Update category counts
   const updatedCategories = categories.map(cat => ({
     ...cat,
     count: cat.name === "All" 
@@ -509,221 +508,217 @@ export default function CatalogPage() {
     <div className="min-h-screen bg-black">
       <Header />
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-900 via-black to-black"></div>
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{ backgroundImage: "url('/grid.svg')", backgroundSize: '50px 50px' }}></div>
-        </div>
+      {/* ─── HERO ─── */}
+      <section className="relative pt-40 pb-28 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-white/[0.015] to-black" />
 
-        {/* Floating Orbs */}
-        <div className="absolute top-20 -left-20 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-0 -right-20 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        {/* Grain overlay */}
+        <div className="absolute inset-0 opacity-[0.035] pointer-events-none" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E\")", backgroundRepeat: "repeat", backgroundSize: "200px 200px" }} />
+
+        {/* Floating orbs */}
+        <div className="absolute top-10 -left-32 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+        <div className="absolute -bottom-20 -right-32 w-[400px] h-[400px] bg-orange-500/10 rounded-full blur-[100px] animate-float" style={{ animationDelay: "3s" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-amber-500/5 rounded-full blur-[100px] animate-float" style={{ animationDelay: "5s" }} />
 
         <div className="relative z-10 container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
+          <div className="max-w-5xl mx-auto text-center space-y-10">
             {/* Badge */}
-            <div className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-xl rounded-full border border-amber-500/40">
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <span className="text-amber-300 font-bold text-sm uppercase tracking-widest">Complete Library</span>
+            <div className="inline-flex items-center space-x-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08]">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Complete Library</span>
             </div>
 
-            {/* Title */}
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight tracking-tight">
-              Class <span className="text-gradient">Catalog</span>
-            </h1>
+            {/* Editorial heading */}
+            <div className="space-y-3">
+              <p className="text-white/30 tracking-[0.35em] uppercase text-sm font-medium">Class</p>
+              <h1 className="text-7xl md:text-8xl lg:text-[10rem] font-black leading-[0.85] tracking-tight">
+                <span className="text-gradient">CATALOG</span>
+              </h1>
+            </div>
 
-            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-white/40 leading-relaxed max-w-2xl mx-auto font-light">
               Explore our complete collection of bachata classes, from beginner fundamentals to advanced performance choreography
             </p>
 
-            {/* Search Bar */}
-            <div className="max-w-2xl mx-auto pt-6">
+            {/* Search */}
+            <div className="max-w-xl mx-auto pt-4">
               <div className="relative">
-                <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25" />
                 <input
                   type="text"
                   placeholder="Search classes, instructors, or topics..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-14 pr-6 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:border-amber-500 transition-all duration-300"
+                  className="w-full pl-12 pr-6 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-white text-sm placeholder-white/25 focus:outline-none focus:border-amber-500/40 transition-all duration-300"
                 />
               </div>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-8 max-w-2xl mx-auto pt-8">
-              <div className="text-center">
-                <div className="text-4xl font-black text-gradient mb-2">34</div>
-                <div className="text-sm text-gray-400 uppercase tracking-wide">Classes</div>
+            {/* Stats pills */}
+            <div className="flex items-center justify-center flex-wrap gap-4 pt-6">
+              <div className="flex items-center space-x-3 px-5 py-2.5 bg-white/[0.03] rounded-full border border-white/[0.05]">
+                <span className="text-xl font-black text-gradient">34</span>
+                <span className="text-[10px] text-white/25 uppercase tracking-widest">Classes</span>
               </div>
-              <div className="text-center">
-                <div className="text-4xl font-black text-gradient mb-2">5</div>
-                <div className="text-sm text-gray-400 uppercase tracking-wide">Categories</div>
+              <div className="flex items-center space-x-3 px-5 py-2.5 bg-white/[0.03] rounded-full border border-white/[0.05]">
+                <span className="text-xl font-black text-gradient">5</span>
+                <span className="text-[10px] text-white/25 uppercase tracking-widest">Categories</span>
               </div>
-              <div className="text-center">
-                <div className="text-4xl font-black text-gradient mb-2">100K+</div>
-                <div className="text-sm text-gray-400 uppercase tracking-wide">Students</div>
+              <div className="flex items-center space-x-3 px-5 py-2.5 bg-white/[0.03] rounded-full border border-white/[0.05]">
+                <span className="text-xl font-black text-gradient">100K+</span>
+                <span className="text-[10px] text-white/25 uppercase tracking-widest">Students</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Filters & Classes */}
-      <section className="relative py-20">
+      {/* ─── FILTERS & CLASSES ─── */}
+      <section className="relative py-24">
         <div className="container mx-auto px-6">
-          {/* Category Filters */}
-          <div className="mb-12">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-black text-white">
-                Browse by <span className="text-gradient">Category</span>
-              </h2>
-              <div className="flex items-center space-x-4">
-                <Filter className="w-5 h-5 text-gray-400" />
-                <select
-                  value={selectedLevel}
-                  onChange={(e) => setSelectedLevel(e.target.value)}
-                  className="px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-white focus:outline-none focus:border-amber-500 transition-all duration-300"
-                >
-                  <option value="All">All Levels</option>
-                  <option value="Beginner">Beginner</option>
-                  <option value="Intermediate">Intermediate</option>
-                  <option value="Advanced">Advanced</option>
-                </select>
-              </div>
+          {/* Section heading */}
+          <div className="mb-16 space-y-4">
+            <div className="inline-flex items-center space-x-2 px-4 py-2 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08]">
+              <Filter className="w-3 h-3 text-amber-400" />
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Browse</span>
             </div>
+            <div className="flex items-end justify-between flex-wrap gap-6">
+              <div className="space-y-2">
+                <p className="text-white/30 tracking-[0.35em] uppercase text-xs font-medium">Filter by</p>
+                <h2 className="text-5xl md:text-6xl font-black tracking-tight">
+                  <span className="text-gradient-fire">Category</span>
+                </h2>
+              </div>
 
-            {/* Category Buttons */}
-            <div className="flex flex-wrap gap-4">
-              {updatedCategories.map((category) => (
-                <button
-                  key={category.name}
-                  onClick={() => setSelectedCategory(category.name)}
-                  className={`group flex items-center space-x-3 px-6 py-4 rounded-2xl border-2 transition-all duration-300 transform hover:scale-105 ${
-                    selectedCategory === category.name
-                      ? 'bg-gradient-to-r from-amber-500 to-orange-600 border-amber-500 text-white'
-                      : 'bg-white/5 border-gray-700 text-gray-300 hover:border-amber-500/50'
-                  }`}
-                >
-                  <category.icon className="w-5 h-5" />
-                  <span className="font-bold">{category.name}</span>
-                  <span className={`px-2 py-1 rounded-full text-xs font-bold ${
-                    selectedCategory === category.name
-                      ? 'bg-white/20'
-                      : 'bg-white/10'
-                  }`}>
-                    {category.count}
-                  </span>
-                </button>
-              ))}
+              {/* Level select */}
+              <select
+                value={selectedLevel}
+                onChange={(e) => setSelectedLevel(e.target.value)}
+                className="px-5 py-2.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-white/50 text-sm focus:outline-none focus:border-amber-500/30 transition-all duration-300 appearance-none cursor-pointer pr-10"
+                style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")", backgroundRepeat: "no-repeat", backgroundPosition: "right 16px center" }}
+              >
+                <option value="All">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
             </div>
           </div>
 
-          {/* Results Count */}
-          <div className="mb-8">
-            <p className="text-gray-400">
-              Showing <span className="text-white font-bold">{filteredClasses.length}</span> {filteredClasses.length === 1 ? 'class' : 'classes'}
+          {/* Category pills */}
+          <div className="flex flex-wrap gap-3 mb-14">
+            {updatedCategories.map((category) => (
+              <button
+                key={category.name}
+                onClick={() => setSelectedCategory(category.name)}
+                className={`group flex items-center space-x-2.5 px-5 py-2.5 rounded-full border transition-all duration-300 ${
+                  selectedCategory === category.name
+                    ? "bg-gradient-to-r from-amber-500 to-orange-600 border-amber-500/30 text-white shadow-lg shadow-amber-500/10"
+                    : "bg-white/[0.03] border-white/[0.06] text-white/40 hover:border-amber-500/15 hover:text-white/60"
+                }`}
+              >
+                <category.icon className="w-3.5 h-3.5" />
+                <span className="text-sm font-semibold">{category.name}</span>
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                  selectedCategory === category.name
+                    ? "bg-white/20 text-white"
+                    : "bg-white/[0.06] text-white/30"
+                }`}>
+                  {category.count}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* Results count */}
+          <div className="mb-10">
+            <p className="text-white/25 text-sm">
+              Showing <span className="text-white/60 font-semibold">{filteredClasses.length}</span> {filteredClasses.length === 1 ? "class" : "classes"}
               {selectedCategory !== "All" && (
-                <span> in <span className="text-amber-400 font-bold">{selectedCategory}</span></span>
+                <span> in <span className="text-amber-400/70 font-semibold">{selectedCategory}</span></span>
               )}
             </p>
           </div>
 
-          {/* Classes Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Classes grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredClasses.map((classItem, index) => (
               <div
                 key={classItem.id}
-                className="group relative animate-scale-in"
-                style={{ animationDelay: `${index * 0.05}s` }}
+                className="group animate-scale-in"
+                style={{ animationDelay: `${index * 0.04}s` }}
               >
-                {/* Card */}
-                <div className="relative h-full bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl overflow-hidden border border-gray-700 hover:border-amber-500/60 transition-all duration-500 transform hover:-translate-y-3 hover:shadow-2xl hover:shadow-amber-500/30 flex flex-col">
+                <div className="relative h-full bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden hover:border-amber-500/20 hover:bg-white/[0.05] hover:-translate-y-2 transition-all duration-500 flex flex-col">
                   {/* Thumbnail */}
-                  <div className="relative h-72 overflow-hidden bg-gray-800">
+                  <div className="relative h-56 overflow-hidden">
                     <Image
                       src={classItem.thumbnail}
                       alt={classItem.title}
                       fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-700"
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60"></div>
-                    
-                    {/* Play Button */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="w-20 h-20 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition-all duration-300">
-                        <Play className="w-9 h-9 text-white ml-1" fill="currentColor" />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                    {/* Play button — frosted glass */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                      <div className="w-14 h-14 bg-white/10 backdrop-blur-md rounded-full border border-white/20 flex items-center justify-center">
+                        <Play className="w-6 h-6 text-white ml-0.5" fill="currentColor" />
                       </div>
                     </div>
-                    
-                    {/* Type Badge */}
-                    <div className="absolute top-3 left-3 px-3 py-1.5 bg-black/80 backdrop-blur-sm rounded-lg text-xs font-bold text-white uppercase tracking-wide">
+
+                    {/* Type badge */}
+                    <div className="absolute top-3 left-3 px-3 py-1 bg-black/50 backdrop-blur-md rounded-full text-[10px] text-white/70 uppercase tracking-wider border border-white/[0.08] font-semibold">
                       {classItem.type}
                     </div>
 
-                    {/* Duration */}
-                    <div className="absolute bottom-3 right-3 px-3 py-1.5 bg-black/80 backdrop-blur-sm rounded-lg text-xs font-bold text-white flex items-center space-x-1.5">
-                      <Clock className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{classItem.duration}</span>
+                    {/* Duration pill */}
+                    <div className="absolute bottom-3 right-3 flex items-center space-x-1.5 px-3 py-1 bg-black/50 backdrop-blur-md rounded-full border border-white/[0.08]">
+                      <Clock className="w-3 h-3 text-amber-400" />
+                      <span className="text-[10px] text-white/70 font-semibold tracking-wide">{classItem.duration}</span>
                     </div>
 
-                    {/* Favorite Button */}
-                    <button className="absolute top-4 right-4 w-11 h-11 bg-black/80 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-red-500 hover:scale-110 shadow-lg">
-                      <Heart className="w-5 h-5 text-white" />
+                    {/* Favorite */}
+                    <button className="absolute top-3 right-3 w-9 h-9 bg-black/40 backdrop-blur-md rounded-full border border-white/[0.08] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white/10">
+                      <Heart className="w-3.5 h-3.5 text-white/60" />
                     </button>
-                    
-                    {/* Category Label */}
-                    <div className="absolute bottom-3 left-3 px-3 py-1.5 bg-gradient-to-r from-purple-600/90 to-pink-600/90 backdrop-blur-sm rounded-lg text-xs font-bold text-white">
-                      {classItem.category}
-                    </div>
                   </div>
 
                   {/* Content */}
-                  <div className="flex-1 flex flex-col p-6 space-y-4">
-                    {/* Title */}
-                    <h3 className="text-xl font-black text-white group-hover:text-amber-400 transition-colors duration-300 leading-tight min-h-[3.5rem]">
+                  <div className="flex-1 flex flex-col p-5 space-y-3">
+                    <h3 className="text-[15px] font-bold text-white/80 leading-snug min-h-[2.5rem] line-clamp-2 group-hover:text-white transition-colors duration-300">
                       {classItem.title}
                     </h3>
 
-                    {/* Instructor */}
-                    <p className="text-gray-400 text-sm font-semibold">
+                    <p className="text-white/25 text-xs font-medium tracking-wide">
                       {classItem.instructor}
                     </p>
 
-                    {/* Description */}
-                    <p className="text-gray-500 text-sm leading-relaxed line-clamp-2 flex-grow">
+                    <p className="text-white/40 text-xs leading-relaxed line-clamp-2 flex-grow">
                       {classItem.description}
                     </p>
 
-                    {/* Meta Info */}
-                    <div className="space-y-4 pt-2">
+                    <div className="space-y-3 pt-2">
                       <div className="flex items-center justify-between">
-                        {/* Level */}
-                        <span className="px-4 py-2 bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 rounded-full text-xs font-bold uppercase tracking-wider border border-amber-500/40">
+                        <span className="px-3 py-1 bg-white/[0.04] border border-white/[0.08] rounded-full text-[10px] text-white/50 font-semibold uppercase tracking-wider">
                           {classItem.level}
                         </span>
 
-                        {/* Rating */}
-                        <div className="flex items-center space-x-2 px-3 py-2 bg-white/5 rounded-full">
-                          <Star className="w-4 h-4 text-yellow-400" fill="currentColor" />
-                          <span className="text-white font-bold text-sm">{classItem.rating}</span>
+                        <div className="flex items-center space-x-1.5">
+                          <Star className="w-3 h-3 text-amber-400" fill="currentColor" />
+                          <span className="text-white/60 font-semibold text-xs">{classItem.rating}</span>
                         </div>
                       </div>
 
-                      {/* Students Count */}
-                      <div className="flex items-center space-x-2 text-gray-400 text-xs">
-                        <Users className="w-4 h-4" />
+                      <div className="flex items-center space-x-1.5 text-white/25 text-[10px] tracking-wide">
+                        <Users className="w-3 h-3" />
                         <span>{classItem.students.toLocaleString()} students</span>
                       </div>
 
-                      {/* CTA Button */}
+                      {/* Ghost CTA */}
                       <Link
                         href={`/class/${classItem.id}`}
-                        className="block w-full py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-center font-bold text-base rounded-2xl transition-all duration-300 transform group-hover:scale-105 shadow-lg hover:shadow-amber-500/50"
+                        className="block w-full py-3 text-center text-sm font-bold text-white/50 border border-white/[0.08] rounded-full hover:text-white hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-300 uppercase tracking-wider"
                       >
                         Start Learning
                       </Link>
@@ -734,21 +729,21 @@ export default function CatalogPage() {
             ))}
           </div>
 
-          {/* Empty State */}
+          {/* Empty state */}
           {filteredClasses.length === 0 && (
-            <div className="text-center py-20">
-              <div className="w-20 h-20 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Search className="w-10 h-10 text-gray-600" />
+            <div className="text-center py-28">
+              <div className="w-16 h-16 bg-white/[0.03] border border-white/[0.06] rounded-full flex items-center justify-center mx-auto mb-6">
+                <Search className="w-6 h-6 text-white/20" />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-3">No classes found</h3>
-              <p className="text-gray-400 mb-6">Try adjusting your filters or search query</p>
+              <h3 className="text-xl font-bold text-white/60 mb-2">No classes found</h3>
+              <p className="text-white/25 text-sm mb-8">Try adjusting your filters or search query</p>
               <button
                 onClick={() => {
                   setSelectedCategory("All");
                   setSelectedLevel("All");
                   setSearchQuery("");
                 }}
-                className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold rounded-full transition-all duration-300"
+                className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-sm font-bold uppercase tracking-wide text-white transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/20"
               >
                 Clear Filters
               </button>
@@ -757,31 +752,40 @@ export default function CatalogPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* ─── BOTTOM CTA ─── */}
       <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20"></div>
-        
-        <div className="relative z-10 container mx-auto px-6 text-center">
-          <div className="max-w-4xl mx-auto space-y-8">
-            <h2 className="text-5xl md:text-6xl font-black text-white">
-              Ready to <span className="text-gradient">Start Dancing?</span>
-            </h2>
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-white/[0.015] to-black" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-[100px]" />
 
-            <p className="text-2xl text-gray-300 leading-relaxed">
+        <div className="relative z-10 container mx-auto px-6 text-center">
+          <div className="max-w-3xl mx-auto space-y-10">
+            <div className="inline-flex items-center space-x-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08]">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Membership</span>
+            </div>
+
+            <div className="space-y-3">
+              <p className="text-white/30 tracking-[0.35em] uppercase text-sm font-medium">Ready to</p>
+              <h2 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight">
+                <span className="text-gradient-fire">START?</span>
+              </h2>
+            </div>
+
+            <p className="text-white/40 text-lg leading-relaxed font-light">
               Get unlimited access to all our classes with a membership
             </p>
 
-            <div className="flex items-center justify-center space-x-4 pt-6">
+            <div className="flex items-center justify-center flex-wrap gap-4 pt-4">
               <Link
                 href="/join"
-                className="inline-flex items-center space-x-2 px-10 py-5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xl rounded-full transition-all duration-300 transform hover:scale-105 glow"
+                className="inline-flex items-center space-x-2 px-8 py-3.5 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-sm font-bold uppercase tracking-wide text-white transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/20"
               >
                 <span>Join Now</span>
               </Link>
 
               <Link
                 href="/about"
-                className="inline-flex items-center space-x-2 px-10 py-5 bg-white/10 hover:bg-white/20 backdrop-blur-md border-2 border-white/30 text-white font-bold text-xl rounded-full transition-all duration-300"
+                className="inline-flex items-center space-x-2 px-8 py-3.5 bg-white/[0.04] hover:bg-white/[0.08] text-white/50 hover:text-white text-sm rounded-xl border border-white/[0.06] font-bold uppercase tracking-wide transition-all duration-300"
               >
                 <span>Learn More</span>
               </Link>

@@ -1,346 +1,77 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Users, Sparkles, Crown, Music, Star, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 const categories = [
-  {
-    id: 1,
-    icon: Users,
-    title: "Marco & Sara's Partnerwork",
-    description: "Connection that commands attention.",
-    detail: "Master musicality, tension, and teamwork from the most iconic duo in Bachata.",
-    gradient: "from-amber-500 to-orange-600",
-    iconColor: "text-amber-400",
-    link: "/partnerwork",
-    image: "/category-partnerwork.jpg",
-  },
-  {
-    id: 2,
-    icon: Sparkles,
-    title: "Sara's Lady Styling",
-    description: "Elegance, power, and grace — redefined.",
-    detail: "Sara teaches technique, fluidity, and how to shine with confidence in every phrase.",
-    gradient: "from-emerald-500 to-teal-600",
-    iconColor: "text-emerald-400",
-    link: "/ladies-styling",
-    image: "/category-sara.jpg",
-  },
-  {
-    id: 3,
-    icon: Crown,
-    title: "Marco's Men Styling",
-    description: "Own the floor with masculine energy and precision.",
-    detail: "Learn the sharp, grounded movements and control that define Marco's signature style.",
-    gradient: "from-stone-400 to-amber-600",
-    iconColor: "text-stone-300",
-    link: "/mens-styling",
-    image: "/category-marco.jpg",
-  },
-  {
-    id: 4,
-    icon: Star,
-    title: "Grupo Esencia",
-    description: "Train like a performer, dance like a pro.",
-    detail: "Access elite-level choreos and signature combos from Marco's performance team.",
-    gradient: "from-yellow-500 to-orange-600",
-    iconColor: "text-yellow-400",
-    link: "/grupo-esencia",
-    image: "/category-grupo.jpg",
-  },
-  {
-    id: 5,
-    icon: Music,
-    title: "Choreographies on Music",
-    description: "Interpret the song, don't just dance to it.",
-    detail: "Build routines that bring music to life with detail, dynamics, and emotion.",
-    gradient: "from-indigo-500 to-purple-600",
-    iconColor: "text-indigo-400",
-    link: "/musicality",
-    image: "/category-performance.jpg",
-  },
+  { id: 1, icon: Users, title: "Marco & Sara's Partnerwork", subtitle: "Connection that commands attention.", detail: "Master musicality, tension, and teamwork from the most iconic duo in Bachata.", link: "/partnerwork", image: "/category-partnerwork.jpg" },
+  { id: 2, icon: Sparkles, title: "Sara's Lady Styling", subtitle: "Elegance, power, and grace — redefined.", detail: "Sara teaches technique, fluidity, and how to shine with confidence in every phrase.", link: "/ladies-styling", image: "/category-sara.jpg" },
+  { id: 3, icon: Crown, title: "Marco's Men Styling", subtitle: "Own the floor with masculine energy.", detail: "Learn the sharp, grounded movements and control that define Marco's signature style.", link: "/mens-styling", image: "/category-marco.jpg" },
+  { id: 4, icon: Star, title: "Grupo Esencia", subtitle: "Train like a performer, dance like a pro.", detail: "Access elite-level choreos and signature combos from Marco's performance team.", link: "/grupo-esencia", image: "/category-grupo.jpg" },
+  { id: 5, icon: Music, title: "Choreographies on Music", subtitle: "Interpret the song, don't just dance to it.", detail: "Build routines that bring music to life with detail, dynamics, and emotion.", link: "/musicality", image: "/category-performance.jpg" },
 ];
 
 export default function Categories() {
-  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0.1 });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
 
   return (
-    <section id="classes" className="relative py-32 overflow-hidden">
-      {/* Background with animated gradients */}
-      <div className="absolute inset-0 bg-black">
-        <div className="absolute top-20 left-10 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '4s' }}></div>
+    <section id="classes" ref={ref} className="relative py-32 md:py-40 overflow-hidden">
+      {/* BG */}
+      <div className="absolute inset-0 bg-black" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[10%] left-[5%] w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[120px] animate-float" />
+        <div className="absolute bottom-[10%] right-[5%] w-[400px] h-[400px] bg-orange-500/8 rounded-full blur-[120px] animate-float" style={{ animationDelay: '3s' }} />
       </div>
-      
-      {/* Content */}
+
       <div className="relative z-10 container mx-auto px-6">
-        {/* Section Header */}
-        <div className="text-center mb-20 animate-fade-in">
-          <div className="inline-block mb-6">
-            <span className="px-6 py-2 bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-md rounded-full border border-amber-500/30 text-amber-400 font-semibold text-sm">
-              OUR PROGRAMS
-            </span>
+        {/* ── Section Header ── */}
+        <div className={`text-center mb-20 transition-all duration-1000 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <div className="inline-flex items-center space-x-2.5 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-8">
+            <span className="w-1.5 h-1.5 bg-amber-400 rounded-full" />
+            <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Our Programs</span>
           </div>
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-            Master the <br />
-            <span className="text-gradient">Art of Musicality</span>
+          <h2 className="text-center leading-[0.9] tracking-tighter">
+            <span className="block text-[clamp(0.8rem,1.5vw,1.1rem)] font-semibold tracking-[0.35em] text-white/30 uppercase mb-3">Master the</span>
+            <span className="block text-[clamp(2.5rem,6vw,5rem)] font-black text-gradient">ART OF MUSICALITY</span>
           </h2>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-white/35 max-w-xl mx-auto mt-6 font-light">
             Unlock the elegance, fluidity, and presence that set Marco & Sara apart
           </p>
         </div>
 
-        {/* Modern Asymmetric Grid */}
-        <div className="max-w-7xl mx-auto">
-          {/* Row 1: Featured Large Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-            {/* Large Featured: Partnerwork */}
-            <Link
-              href={categories[0].link}
-              onMouseEnter={() => setHoveredId(categories[0].id)}
-              onMouseLeave={() => setHoveredId(null)}
-              className="group relative lg:col-span-2 h-[500px] animate-scale-in"
-            >
-              <div className="relative h-full rounded-3xl overflow-hidden">
-                {/* Image */}
-                <Image
-                  src={categories[0].image}
-                  alt={categories[0].title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent"></div>
-                
-                {/* Glow Effect */}
-                <div className={`absolute -inset-1 bg-gradient-to-br ${categories[0].gradient} rounded-3xl blur-2xl opacity-0 group-hover:opacity-50 transition-opacity duration-500`}></div>
+        {/* ── Cards Grid ── */}
+        <div className="max-w-6xl mx-auto">
+          {/* Featured large card */}
+          <CategoryCard cat={categories[0]} visible={visible} delay={0} large />
 
-                  {/* Content */}
-                  <div className="relative h-full flex flex-col justify-between p-10 md:p-12">
-                    <div className="inline-flex items-center space-x-2 px-5 py-2.5 bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-xl rounded-full border border-amber-500/40 w-fit shadow-lg">
-                      <Users className="w-4 h-4 text-amber-400" />
-                      <span className="text-amber-100 text-xs font-semibold uppercase tracking-wider">Featured Program</span>
-                    </div>
-
-                    <div className="space-y-5">
-                      <div className="space-y-2">
-                        <h3 className="text-4xl md:text-6xl font-black text-white leading-[1.1] tracking-tight">
-                          {categories[0].title.split("'s")[0]}
-                          <span className="text-gradient block">{categories[0].title.includes("'s") ? "'s " + categories[0].title.split("'s")[1] : ""}</span>
-                        </h3>
-                      </div>
-                      <p className="text-2xl font-semibold text-amber-100 max-w-lg leading-tight">
-                        {categories[0].description}
-                      </p>
-                      <p className="text-base text-white/80 max-w-xl leading-relaxed font-light">
-                        {categories[0].detail}
-                      </p>
-                      <div className="pt-4">
-                        <div className="inline-flex items-center space-x-3 px-6 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full border border-white/30 group-hover:border-amber-400 transition-all duration-300 group-hover:translate-x-2">
-                          <span className="text-white font-bold text-base">Start Learning</span>
-                          <ArrowRight className="w-5 h-5 text-amber-400" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-              </div>
-            </Link>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+            <CategoryCard cat={categories[1]} visible={visible} delay={100} />
+            <CategoryCard cat={categories[2]} visible={visible} delay={200} />
           </div>
 
-          {/* Row 2: Two Medium Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            {/* Sara's Styling */}
-            <Link
-              href={categories[1].link}
-              onMouseEnter={() => setHoveredId(categories[1].id)}
-              onMouseLeave={() => setHoveredId(null)}
-              className="group relative h-[400px] animate-scale-in"
-              style={{ animationDelay: '0.1s' }}
-            >
-              <div className="relative h-full rounded-3xl overflow-hidden">
-                <Image
-                  src={categories[1].image}
-                  alt={categories[1].title}
-                  fill
-                  className="object-cover object-top group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                
-                <div className={`absolute -inset-1 bg-gradient-to-br ${categories[1].gradient} rounded-3xl blur-2xl opacity-0 group-hover:opacity-50 transition-opacity duration-500`}></div>
-
-                <div className="relative h-full flex flex-col justify-end p-8 space-y-4">
-                  <div className="mb-2">
-                    <Sparkles className="w-14 h-14 text-emerald-400 drop-shadow-lg" strokeWidth={1.5} />
-                  </div>
-                  <div className="space-y-3">
-                    <h3 className="text-4xl font-black text-white leading-tight tracking-tight">
-                      {categories[1].title.replace("'s", "'s")}
-                    </h3>
-                    <p className="text-lg font-semibold text-emerald-100 leading-snug">
-                      {categories[1].description}
-                    </p>
-                    <p className="text-white/80 text-sm leading-relaxed font-light">
-                      {categories[1].detail}
-                    </p>
-                  </div>
-                  <div className="pt-2">
-                    <div className="inline-flex items-center space-x-2 text-white font-bold group-hover:translate-x-2 transition-transform duration-300">
-                      <span className="text-base">Explore</span>
-                      <ArrowRight className="w-5 h-5 text-emerald-400" strokeWidth={2.5} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            {/* Marco's Styling */}
-            <Link
-              href={categories[2].link}
-              onMouseEnter={() => setHoveredId(categories[2].id)}
-              onMouseLeave={() => setHoveredId(null)}
-              className="group relative h-[400px] animate-scale-in"
-              style={{ animationDelay: '0.2s' }}
-            >
-              <div className="relative h-full rounded-3xl overflow-hidden">
-                <Image
-                  src={categories[2].image}
-                  alt={categories[2].title}
-                  fill
-                  className="object-cover object-top group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                
-                <div className={`absolute -inset-1 bg-gradient-to-br ${categories[2].gradient} rounded-3xl blur-2xl opacity-0 group-hover:opacity-50 transition-opacity duration-500`}></div>
-
-                <div className="relative h-full flex flex-col justify-end p-8 space-y-4">
-                  <div className="mb-2">
-                    <Crown className="w-14 h-14 text-amber-400 drop-shadow-lg" strokeWidth={1.5} />
-                  </div>
-                  <div className="space-y-3">
-                    <h3 className="text-4xl font-black text-white leading-tight tracking-tight">
-                      {categories[2].title.replace("'s", "'s")}
-                    </h3>
-                    <p className="text-lg font-semibold text-amber-100 leading-snug">
-                      {categories[2].description}
-                    </p>
-                    <p className="text-white/80 text-sm leading-relaxed font-light">
-                      {categories[2].detail}
-                    </p>
-                  </div>
-                  <div className="pt-2">
-                    <div className="inline-flex items-center space-x-2 text-white font-bold group-hover:translate-x-2 transition-transform duration-300">
-                      <span className="text-base">Explore</span>
-                      <ArrowRight className="w-5 h-5 text-amber-400" strokeWidth={2.5} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          </div>
-
-          {/* Row 3: Two More Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Grupo Esencia */}
-            <Link
-              href={categories[3].link}
-              onMouseEnter={() => setHoveredId(categories[3].id)}
-              onMouseLeave={() => setHoveredId(null)}
-              className="group relative h-[350px] animate-scale-in"
-              style={{ animationDelay: '0.3s' }}
-            >
-              <div className="relative h-full rounded-3xl overflow-hidden">
-                <Image
-                  src={categories[3].image}
-                  alt={categories[3].title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                
-                <div className={`absolute -inset-1 bg-gradient-to-br ${categories[3].gradient} rounded-3xl blur-2xl opacity-0 group-hover:opacity-50 transition-opacity duration-500`}></div>
-
-                <div className="relative h-full flex flex-col justify-end p-8 space-y-4">
-                  <div className="mb-2">
-                    <Star className="w-14 h-14 text-yellow-400 drop-shadow-lg" strokeWidth={1.5} />
-                  </div>
-                  <div className="space-y-3">
-                    <h3 className="text-3xl font-black text-white leading-tight tracking-tight">
-                      {categories[3].title}
-                    </h3>
-                    <p className="text-base font-semibold text-yellow-100 leading-snug">
-                      {categories[3].description}
-                    </p>
-                    <p className="text-white/80 text-sm leading-relaxed font-light">
-                      {categories[3].detail}
-                    </p>
-                  </div>
-                  <div className="pt-2">
-                    <div className="inline-flex items-center space-x-2 text-white font-bold group-hover:translate-x-2 transition-transform duration-300">
-                      <span className="text-base">Explore</span>
-                      <ArrowRight className="w-5 h-5 text-yellow-400" strokeWidth={2.5} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            {/* Choreographies */}
-            <Link
-              href={categories[4].link}
-              onMouseEnter={() => setHoveredId(categories[4].id)}
-              onMouseLeave={() => setHoveredId(null)}
-              className="group relative h-[350px] animate-scale-in"
-              style={{ animationDelay: '0.4s' }}
-            >
-              <div className="relative h-full rounded-3xl overflow-hidden">
-                <Image
-                  src={categories[4].image}
-                  alt={categories[4].title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                
-                <div className={`absolute -inset-1 bg-gradient-to-br ${categories[4].gradient} rounded-3xl blur-2xl opacity-0 group-hover:opacity-50 transition-opacity duration-500`}></div>
-
-                <div className="relative h-full flex flex-col justify-end p-8 space-y-4">
-                  <div className="mb-2">
-                    <Music className="w-14 h-14 text-indigo-400 drop-shadow-lg" strokeWidth={1.5} />
-                  </div>
-                  <div className="space-y-3">
-                    <h3 className="text-3xl font-black text-white leading-tight tracking-tight">
-                      {categories[4].title}
-                    </h3>
-                    <p className="text-base font-semibold text-indigo-100 leading-snug">
-                      {categories[4].description}
-                    </p>
-                    <p className="text-white/80 text-sm leading-relaxed font-light">
-                      {categories[4].detail}
-                    </p>
-                  </div>
-                  <div className="pt-2">
-                    <div className="inline-flex items-center space-x-2 text-white font-bold group-hover:translate-x-2 transition-transform duration-300">
-                      <span className="text-base">Explore</span>
-                      <ArrowRight className="w-5 h-5 text-indigo-400" strokeWidth={2.5} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+            <CategoryCard cat={categories[3]} visible={visible} delay={300} />
+            <CategoryCard cat={categories[4]} visible={visible} delay={400} />
           </div>
         </div>
 
-        {/* CTA */}
-        <div className="text-center mt-20 animate-fade-in">
+        {/* ── CTA ── */}
+        <div className={`text-center mt-16 transition-all duration-1000 delay-500 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <Link
             href="/catalog"
-            className="inline-flex items-center px-10 py-5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-lg rounded-full transition-all duration-300 transform hover:scale-105 glow"
+            className="group inline-flex items-center space-x-2.5 px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm tracking-wide uppercase rounded-full overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/25 hover:scale-105"
           >
-            View All Classes
-            <ArrowRight className="ml-3 w-6 h-6" />
+            <span>View All Classes</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
           </Link>
         </div>
       </div>
@@ -348,4 +79,34 @@ export default function Categories() {
   );
 }
 
+function CategoryCard({ cat, visible, delay, large }: { cat: typeof categories[0]; visible: boolean; delay: number; large?: boolean }) {
+  const Icon = cat.icon;
+  return (
+    <Link
+      href={cat.link}
+      className={`group relative block overflow-hidden rounded-2xl transition-all duration-700 ${
+        large ? 'h-[400px] md:h-[480px]' : 'h-[320px] md:h-[380px]'
+      } ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      <Image src={cat.image} alt={cat.title} fill className="object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+      <div className="absolute inset-0 border border-white/[0.06] rounded-2xl group-hover:border-amber-500/15 transition-colors duration-500" />
 
+      <div className="relative h-full flex flex-col justify-end p-7 md:p-9">
+        <div className="w-10 h-10 bg-white/[0.08] backdrop-blur-md rounded-full flex items-center justify-center border border-white/[0.1] mb-4">
+          <Icon className="w-5 h-5 text-amber-400/80" strokeWidth={1.5} />
+        </div>
+        <h3 className={`font-black text-white leading-tight tracking-tight mb-2 ${large ? 'text-2xl md:text-4xl' : 'text-xl md:text-2xl'}`}>
+          {cat.title}
+        </h3>
+        <p className={`font-medium text-white/50 leading-snug mb-1 ${large ? 'text-base' : 'text-sm'}`}>{cat.subtitle}</p>
+        <p className="text-white/30 text-xs sm:text-sm leading-relaxed font-light max-w-lg">{cat.detail}</p>
+        <div className="mt-5 inline-flex items-center space-x-2 text-white/40 group-hover:text-amber-400 transition-all duration-300 group-hover:translate-x-1">
+          <span className="text-xs font-semibold uppercase tracking-wider">Explore</span>
+          <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.5} />
+        </div>
+      </div>
+    </Link>
+  );
+}

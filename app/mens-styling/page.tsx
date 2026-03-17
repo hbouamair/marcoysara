@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -8,6 +9,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export default function MensStylingPage() {
+  const [scrollY, setScrollY] = useState(0);
+  useEffect(() => {
+    const onScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const contentCategories = [
     {
       title: "Footwork",
@@ -50,28 +58,28 @@ export default function MensStylingPage() {
     <div className="min-h-screen bg-black">
       <Header />
 
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
         <div className="absolute inset-0">
-          <Image
-            src="/category-marco.jpg"
-            alt="Marco Espejo Men&apos;s Styling"
-            fill
-            className="object-cover"
-            style={{ objectPosition: '50% 30%' }}
-            priority
-            quality={100}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20"></div>
+          <div className="absolute inset-0 will-change-transform" style={{ transform: `translateY(${scrollY * 0.25}px) scale(1.1)` }}>
+            <Image
+              src="/category-marco.jpg"
+              alt="Marco Espejo Men's Styling"
+              fill
+              className="object-cover"
+              style={{ objectPosition: '50% 30%' }}
+              priority
+              quality={100}
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black" />
         </div>
 
-        {/* Floating Elements */}
-        <div className="absolute top-20 left-10 w-48 h-48 md:w-72 md:h-72 bg-amber-500/30 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-64 h-64 md:w-96 md:h-96 bg-orange-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute inset-0 noise pointer-events-none" />
 
-        {/* Content */}
+        <div className="absolute top-20 left-10 w-48 h-48 md:w-72 md:h-72 bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+        <div className="absolute bottom-20 right-10 w-64 h-64 md:w-96 md:h-96 bg-amber-500/10 rounded-full blur-[100px] animate-float" style={{ animationDelay: '2s' }} />
+
         <div className="relative z-10 container mx-auto px-4 sm:px-6 text-center pt-24 sm:pt-32 pb-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -79,49 +87,55 @@ export default function MensStylingPage() {
             transition={{ duration: 0.8 }}
             className="space-y-6 sm:space-y-8"
           >
-            <div className="inline-flex items-center space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-xl rounded-full border border-amber-500/40 mb-4 sm:mb-6">
-              <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" fill="currentColor" />
-              <span className="text-amber-300 font-bold text-xs sm:text-sm uppercase tracking-widest">Power & Precision</span>
+            <div className="inline-flex items-center space-x-2 px-5 py-2 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08]">
+              <Zap className="w-3.5 h-3.5 text-amber-400" fill="currentColor" />
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Power & Precision</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] tracking-tight max-w-5xl mx-auto px-4">
-              Learn to Dance<br className="hidden sm:block"/>
-              <span className="text-gradient"> Bachata Men&apos;s Styling</span><br className="hidden sm:block"/>
-              <span className="block sm:inline"> with Marco Espejo</span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black text-white leading-[0.95] tracking-tight max-w-5xl mx-auto px-4">
+              <span className="text-white/30 tracking-[0.35em] uppercase text-sm sm:text-base block mb-4">Learn to Dance</span>
+              <span className="text-gradient-fire">MEN&apos;S STYLING</span>
+              <span className="block text-white/80 text-2xl sm:text-3xl md:text-4xl mt-4 font-bold tracking-normal">with Marco Espejo</span>
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 leading-relaxed max-w-3xl mx-auto px-4">
+            <p className="text-base sm:text-lg md:text-xl text-white/40 leading-relaxed max-w-3xl mx-auto px-4">
               Master masculine energy, powerful movement, and stage presence with Marco&apos;s signature style and technique.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 sm:pt-6 px-4">
               <Link
                 href="/join"
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-8 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-base sm:text-lg md:text-xl rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-amber-500/30"
+                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-8 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white rounded-full text-sm font-bold transition-all duration-300 transform hover:scale-105 shadow-lg shadow-amber-500/25"
               >
                 <span>Start Your Free Trial</span>
-                <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
           </motion.div>
         </div>
 
-        {/* Scroll Indicator - hidden on mobile */}
         <div className="hidden sm:block absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-amber-500 rounded-full flex justify-center p-2">
-            <div className="w-1 h-3 bg-amber-500 rounded-full animate-pulse"></div>
+          <div className="w-6 h-10 border border-white/[0.15] rounded-full flex justify-center p-2">
+            <div className="w-1 h-3 bg-amber-500/60 rounded-full animate-pulse" />
           </div>
         </div>
       </section>
 
       {/* Content Categories */}
-      <section className="relative py-20 sm:py-32 overflow-hidden bg-gradient-to-b from-black via-gray-900 to-black">
-        <div className="container mx-auto px-6">
+      <section className="relative py-20 sm:py-32 overflow-hidden bg-black">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+
+        <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-16 sm:mb-20 px-4">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">
-              Explore <span className="text-gradient">Men&apos;s Styling</span> Content
+            <div className="inline-flex items-center space-x-2 px-5 py-2 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-6">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Content Library</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95] mb-6">
+              <span className="text-white/30 tracking-[0.35em] uppercase text-xs sm:text-sm block mb-3">Explore</span>
+              <span className="text-gradient">Men&apos;s Styling</span>
+              <span className="text-white/80 block mt-1"> Content</span>
             </h2>
-            <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-white/40 max-w-3xl mx-auto">
               Master masculine movement, powerful styling, and stage presence with Marco&apos;s comprehensive training program.
             </p>
           </div>
@@ -136,7 +150,7 @@ export default function MensStylingPage() {
                 viewport={{ once: true }}
                 className="group relative"
               >
-                <div className="relative h-[450px] sm:h-[400px] md:h-96 rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-amber-500/20 group-hover:border-amber-500/50 transition-all duration-500 shadow-2xl">
+                <div className="relative h-[450px] sm:h-[400px] md:h-96 rounded-2xl overflow-hidden bg-white/[0.03] border border-white/[0.06] hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-500">
                   <Image
                     src={category.image}
                     alt={category.title}
@@ -145,19 +159,17 @@ export default function MensStylingPage() {
                     quality={100}
                     priority={index < 2}
                   />
-                  {/* Much lighter gradient overlay for better image visibility */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                  <div className={`absolute inset-0 bg-gradient-to-t ${category.color} opacity-5 group-hover:opacity-10 transition-opacity duration-500`}></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${category.color} opacity-5 group-hover:opacity-10 transition-opacity duration-500`} />
 
-                  {/* Content */}
                   <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
                     <div className={`w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br ${category.color} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-2xl`}>
                       <category.icon className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-black text-white mb-2 drop-shadow-2xl">{category.title}</h3>
-                    <p className="text-gray-100 text-sm sm:text-base drop-shadow-xl font-medium">{category.description}</p>
-                    
-                    <div className="mt-4 inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-white font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg">
+                    <h3 className="text-2xl sm:text-3xl font-black text-white/80 mb-2 drop-shadow-2xl">{category.title}</h3>
+                    <p className="text-white/40 text-sm sm:text-base drop-shadow-xl font-medium">{category.description}</p>
+
+                    <div className="mt-4 inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-white text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg w-fit">
                       <span>Explore Content</span>
                       <ArrowRight className="w-4 h-4" />
                     </div>
@@ -170,63 +182,68 @@ export default function MensStylingPage() {
       </section>
 
       {/* Class Structure */}
-      <section className="relative py-20 sm:py-32 overflow-hidden bg-gradient-to-b from-black via-gray-900 to-black">
-        <div className="container mx-auto px-6">
+      <section className="relative py-20 sm:py-32 overflow-hidden bg-black">
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[100px] animate-float" style={{ animationDelay: '3s' }} />
+
+        <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-16 sm:mb-20 px-4">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">
-              Ready to <span className="text-gradient">Level Up</span> Your Men&apos;s Styling?
+            <div className="inline-flex items-center space-x-2 px-5 py-2 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-6">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Methodology</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95] mb-6">
+              <span className="text-white/30 tracking-[0.35em] uppercase text-xs sm:text-sm block mb-3">Ready to</span>
+              <span className="text-gradient">Level Up</span>
+              <span className="text-white/80 block mt-1"> Your Men&apos;s Styling?</span>
             </h2>
-            <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-white/40 max-w-3xl mx-auto">
               Join thousands of men worldwide mastering bachata styling with Marco&apos;s proven methodology.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 max-w-6xl mx-auto mb-16 px-4">
-            {/* Class Structure */}
             <div className="space-y-6">
-              <h3 className="text-2xl sm:text-3xl font-black text-white mb-6 sm:mb-8">Class Structure</h3>
-              <p className="text-sm sm:text-base text-gray-300 mb-6">Each week Marco focuses on specific themes:</p>
+              <h3 className="text-2xl sm:text-3xl font-black text-white/80 mb-6 sm:mb-8">Class Structure</h3>
+              <p className="text-sm sm:text-base text-white/40 mb-6">Each week Marco focuses on specific themes:</p>
               {classStructure.map((item, index) => (
-                <div key={index} className="flex items-start space-x-3 sm:space-x-4 p-4 sm:p-6 bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl sm:rounded-2xl border border-amber-500/20 hover:border-amber-500/50 transition-all duration-300">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                <div key={index} className="flex items-start space-x-3 sm:space-x-4 p-4 sm:p-6 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-300">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center flex-shrink-0">
                     <span className="text-white font-black text-base sm:text-lg">{index + 1}</span>
                   </div>
                   <div>
-                    <h4 className="text-base sm:text-lg md:text-xl font-bold text-white mb-1 sm:mb-2">{item.focus}</h4>
-                    <p className="text-xs sm:text-sm md:text-base text-gray-400">{item.description}</p>
+                    <h4 className="text-base sm:text-lg md:text-xl font-bold text-white/80 mb-1 sm:mb-2">{item.focus}</h4>
+                    <p className="text-xs sm:text-sm md:text-base text-white/40">{item.description}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Benefits */}
             <div className="space-y-6 sm:space-y-8">
-              <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl sm:rounded-2xl border border-amber-500/20 p-5 sm:p-6 md:p-8">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
+              <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 sm:p-6 md:p-8 hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-300">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
                   <Play className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
                 </div>
-                <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white mb-3 sm:mb-4">Train at Your Pace</h3>
-                <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white/80 mb-3 sm:mb-4">Train at Your Pace</h3>
+                <p className="text-sm sm:text-base text-white/40 leading-relaxed">
                   Access classes for 12 months. Practice and perfect your technique through repetition at your own schedule.
                 </p>
               </div>
 
-              <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl sm:rounded-2xl border border-amber-500/20 p-5 sm:p-6 md:p-8">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
+              <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 sm:p-6 md:p-8 hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-300">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
                   <RefreshCw className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
                 </div>
-                <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white mb-3 sm:mb-4">Unlimited Practice</h3>
-                <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white/80 mb-3 sm:mb-4">Unlimited Practice</h3>
+                <p className="text-sm sm:text-base text-white/40 leading-relaxed">
                   Rewind, rewatch, and master every movement. Perfect your technique with unlimited access to all content.
                 </p>
               </div>
 
-              <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl sm:rounded-2xl border border-amber-500/20 p-5 sm:p-6 md:p-8">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-stone-500 to-amber-600 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
+              <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 sm:p-6 md:p-8 hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-300">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-stone-500 to-amber-600 rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
                   <BookOpen className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
                 </div>
-                <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white mb-3 sm:mb-4">Complete Library</h3>
-                <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white/80 mb-3 sm:mb-4">Complete Library</h3>
+                <p className="text-sm sm:text-base text-white/40 leading-relaxed">
                   Access Marco&apos;s full catalog including choreographies, technique breakdowns, and performance tips.
                 </p>
               </div>
@@ -236,106 +253,98 @@ export default function MensStylingPage() {
       </section>
 
       {/* Pricing */}
-      <section className="relative py-20 sm:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-900 via-black to-black"></div>
-        
+      <section className="relative py-20 sm:py-32 overflow-hidden bg-black">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[100px]" />
+
         <div className="relative z-10 container mx-auto px-6">
           <div className="text-center mb-16 sm:mb-20 px-4">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">
-              Simple and <span className="text-gradient">Flexible Pricing</span>
+            <div className="inline-flex items-center space-x-2 px-5 py-2 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-6">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Pricing</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95] mb-6">
+              <span className="text-white/30 tracking-[0.35em] uppercase text-xs sm:text-sm block mb-3">Simple &</span>
+              <span className="text-gradient">Flexible Pricing</span>
             </h2>
-            <p className="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-white/40 max-w-3xl mx-auto">
               Every plan starts with a 7-day trial. Choose the plan that works best for you.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto px-4">
-            {/* Monthly Plan */}
+            {/* Monthly */}
             <div className="relative group">
-              <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl sm:rounded-3xl border-2 border-amber-500/30 hover:border-amber-500 transition-all duration-300 p-5 sm:p-6 md:p-8 transform hover:-translate-y-2">
+              <div className="relative bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 sm:p-6 md:p-8 hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-300 transform hover:-translate-y-2">
                 <div className="text-center mb-8">
-                  <h3 className="text-2xl sm:text-3xl font-black text-white mb-4">Men&apos;s Styling Monthly</h3>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white/80 mb-4">Men&apos;s Styling Monthly</h3>
                   <div className="flex items-end justify-center space-x-2 mb-4">
                     <span className="text-5xl sm:text-6xl font-black text-gradient">30€</span>
                   </div>
-                  <p className="text-amber-400 font-bold">1 Day Free Trial</p>
+                  <p className="text-amber-400 font-bold text-sm">1 Day Free Trial</p>
                 </div>
 
                 <ul className="space-y-4 mb-8">
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">2 New Classes Per Month</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">Uploaded on the 2nd and 4th Tuesdays - 8 PM Madrid Time</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">Intermediate/Advanced Level</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">Classes in English and Spanish</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">Access to all classes from the previous 12 months</span>
-                  </li>
+                  {[
+                    "2 New Classes Per Month",
+                    "Uploaded on the 2nd and 4th Tuesdays - 8 PM Madrid Time",
+                    "Intermediate/Advanced Level",
+                    "Classes in English and Spanish",
+                    "Access to all classes from the previous 12 months"
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start space-x-3">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 mt-0.5 rounded-full bg-amber-500/15 border border-amber-500/15 flex items-center justify-center">
+                        <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400" />
+                      </div>
+                      <span className="text-sm sm:text-base text-white/40">{item}</span>
+                    </li>
+                  ))}
                 </ul>
 
                 <Link
                   href="/join"
-                  className="block w-full py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-center font-bold text-base sm:text-lg rounded-2xl transition-all duration-300 transform group-hover:scale-105 shadow-lg"
+                  className="block w-full py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-center rounded-full text-sm font-bold transition-all duration-300 transform group-hover:scale-105 shadow-lg"
                 >
                   Start Your Free Trial
                 </Link>
               </div>
             </div>
 
-            {/* Biannual Plan */}
+            {/* Biannual — Popular */}
             <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl sm:rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300"></div>
-              <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl sm:rounded-3xl border-2 border-amber-500 p-5 sm:p-6 md:p-8 transform hover:-translate-y-2 transition-all duration-300">
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-6 py-2 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full">
-                  <span className="text-white font-bold text-xs sm:text-sm uppercase tracking-wider">Best Value</span>
+              <div className="absolute -inset-[1px] bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl blur-sm opacity-50 group-hover:opacity-75 transition-opacity duration-300" />
+              <div className="relative bg-white/[0.03] border border-amber-500/40 rounded-2xl p-5 sm:p-6 md:p-8 hover:bg-white/[0.05] transition-all duration-300 transform hover:-translate-y-2">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full">
+                  <span className="text-[11px] font-semibold text-white uppercase tracking-[0.2em]">Best Value</span>
                 </div>
 
                 <div className="text-center mb-8 mt-4">
-                  <h3 className="text-2xl sm:text-3xl font-black text-white mb-4">Men&apos;s Styling Biannual</h3>
-                  <p className="text-gray-400 text-sm mb-4">(6 months)</p>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white/80 mb-4">Men&apos;s Styling Biannual</h3>
+                  <p className="text-white/25 text-sm mb-4">(6 months)</p>
                   <div className="flex items-end justify-center space-x-2 mb-4">
                     <span className="text-5xl sm:text-6xl font-black text-gradient">159€</span>
                   </div>
-                  <p className="text-amber-400 font-bold">7 Days Free Trial</p>
+                  <p className="text-amber-400 font-bold text-sm">7 Days Free Trial</p>
                 </div>
 
                 <ul className="space-y-4 mb-8">
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">2 New Classes Per Month</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">Uploaded on the 2nd and 4th Tuesdays - 8 PM Madrid Time</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">Intermediate/Advanced Level</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">Classes in English and Spanish</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <Check className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-gray-300">Access to all classes from the previous 12 months</span>
-                  </li>
+                  {[
+                    "2 New Classes Per Month",
+                    "Uploaded on the 2nd and 4th Tuesdays - 8 PM Madrid Time",
+                    "Intermediate/Advanced Level",
+                    "Classes in English and Spanish",
+                    "Access to all classes from the previous 12 months"
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start space-x-3">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0 mt-0.5 rounded-full bg-amber-500/15 border border-amber-500/15 flex items-center justify-center">
+                        <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400" />
+                      </div>
+                      <span className="text-sm sm:text-base text-white/40">{item}</span>
+                    </li>
+                  ))}
                 </ul>
 
                 <Link
                   href="/join"
-                  className="block w-full py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-center font-bold text-base sm:text-lg rounded-2xl transition-all duration-300 transform group-hover:scale-105 shadow-lg shadow-amber-500/30"
+                  className="block w-full py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-center rounded-full text-sm font-bold transition-all duration-300 transform group-hover:scale-105 shadow-lg shadow-amber-500/25"
                 >
                   Start Your 7-Day Free Trial
                 </Link>
@@ -346,9 +355,10 @@ export default function MensStylingPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="relative py-20 sm:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20"></div>
-        
+      <section className="relative py-20 sm:py-32 overflow-hidden bg-black">
+        <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-orange-500/5" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[100px]" />
+
         <div className="relative z-10 container mx-auto px-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -356,21 +366,26 @@ export default function MensStylingPage() {
             viewport={{ once: true }}
             className="max-w-4xl mx-auto space-y-8"
           >
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white px-4">
-              Master <span className="text-gradient">Men&apos;s Styling</span><br/>
-              With Marco Espejo
+            <div className="inline-flex items-center space-x-2 px-5 py-2 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08]">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">Start Today</span>
+            </div>
+
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95] px-4">
+              <span className="text-white/30 tracking-[0.35em] uppercase text-xs sm:text-sm block mb-3">Master</span>
+              <span className="text-gradient">Men&apos;s Styling</span>
+              <span className="text-white/80 block mt-2">With Marco Espejo</span>
             </h2>
 
-            <p className="text-xl sm:text-2xl text-gray-300 leading-relaxed px-4">
+            <p className="text-lg sm:text-xl text-white/40 leading-relaxed px-4">
               Join thousands of men learning powerful, masculine bachata styling from one of the world&apos;s best.
             </p>
 
             <Link
               href="/join"
-              className="inline-flex items-center space-x-2 px-10 sm:px-12 py-5 sm:py-6 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xl sm:text-2xl rounded-full transition-all duration-300 transform hover:scale-105 shadow-2xl shadow-amber-500/30"
+              className="inline-flex items-center space-x-2 px-10 sm:px-12 py-5 sm:py-6 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white rounded-full text-sm font-bold transition-all duration-300 transform hover:scale-105 shadow-2xl shadow-amber-500/25"
             >
               <span>Start Your Free 7-Day Trial</span>
-              <ArrowRight className="w-6 h-6 sm:w-7 sm:h-7" />
+              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </Link>
           </motion.div>
         </div>
@@ -380,4 +395,3 @@ export default function MensStylingPage() {
     </div>
   );
 }
-

@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { Play, Calendar, Users, Target, Award, Clock, Globe, CheckCircle2, Star } from 'lucide-react';
+import { Play, Calendar, Users, Target, Award, Clock, Globe, CheckCircle2, Star, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -124,74 +124,120 @@ const testimonials = [
   },
 ];
 
+const faqs = [
+  {
+    q: "What is included in the Partner Work subscription?",
+    a: "Your subscription includes 2 new classes per month (uploaded on the 2nd and 4th Thursday at 8 PM Madrid Time), access to all classes from the previous 12 months, classes in both English and Spanish, and the ability to watch anytime, anywhere.",
+  },
+  {
+    q: "What level do I need to be?",
+    a: "Our Partner Work classes are designed for intermediate level and upwards. You should be comfortable with basic bachata steps and ready to advance your partnerwork skills.",
+  },
+  {
+    q: "Can I watch previous classes?",
+    a: "Yes! With your subscription, you get access to all classes from the previous 12 months. You can watch them as many times as you want while your subscription is active.",
+  },
+  {
+    q: "How do I cancel my subscription?",
+    a: "You can cancel anytime from your Dashboard → Purchase → Membership → Cancel Membership. Your subscription will not auto-renew after cancellation. Please note there are no refunds for partially unused periods.",
+  },
+  {
+    q: "Do I need a partner to take these classes?",
+    a: "While having a partner is ideal, you can practice the leading or following techniques individually and apply them with different partners during social dancing.",
+  },
+];
+
 export default function PartnerworkPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <main className="min-h-screen bg-black">
       <Header />
 
-      {/* Hero Section */}
+      {/* ═══════════════════ HERO ═══════════════════ */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        {/* Background */}
         <div className="absolute inset-0">
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/hero-background.jpg')" }}
-          ></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-amber-500/10 via-yellow-500/10 to-orange-500/10"></div>
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat will-change-transform"
+            style={{
+              backgroundImage: "url('/hero-background.jpg')",
+              transform: `translateY(${scrollY * 0.25}px) scale(1.1)`,
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black" />
         </div>
 
-        {/* Floating Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl animate-float"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-yellow-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute inset-0 noise pointer-events-none" />
+
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-[420px] h-[420px] bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+          <div
+            className="absolute bottom-1/4 right-1/4 w-[520px] h-[520px] bg-amber-500/10 rounded-full blur-[100px] animate-float"
+            style={{ animationDelay: '1.5s' }}
+          />
         </div>
 
-        {/* Content */}
         <div className="relative z-10 container mx-auto px-6 text-center">
-          <div className="max-w-4xl mx-auto space-y-8">
-            {/* Badge */}
-            <div className="inline-flex items-center space-x-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-amber-500/30 animate-fade-in">
-              <Users className="w-4 h-4 text-amber-400" />
-              <span className="text-sm font-medium text-white">Partner Work with Marco & Sara</span>
+          <div className="max-w-5xl mx-auto space-y-10">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] animate-fade-in">
+              <Users className="w-3.5 h-3.5 text-white/50" />
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                Partner Work with Marco &amp; Sara
+              </span>
             </div>
 
-            {/* Main Heading */}
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight animate-slide-up">
-              Master{' '}
-              <span className="text-gradient">Connection</span>
-              <br />
-              <span className="text-gradient-fire">& Musicality</span>
-              <br />
-              Together
+            <h1 className="animate-slide-up">
+              <span className="block text-white/30 text-sm md:text-base tracking-[0.35em] uppercase mb-4">
+                Master
+              </span>
+              <span className="block text-7xl md:text-8xl lg:text-9xl font-bold text-gradient leading-[0.9] mb-4">
+                CONNECTION
+              </span>
+              <span className="block text-white/30 text-sm md:text-base tracking-[0.35em] uppercase mt-4">
+                &amp; Musicality Together
+              </span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              Learn partnerwork from World Champions Marco & Sara.<br />
+            <p
+              className="text-lg md:text-xl text-white/40 leading-relaxed max-w-2xl mx-auto animate-fade-in"
+              style={{ animationDelay: '0.2s' }}
+            >
+              Learn partnerwork from World Champions Marco &amp; Sara.
+              <br />
               Train at home with our step-by-step methodology and take your dance to the next level.
             </p>
 
-            {/* Schedule Info */}
-            <div className="inline-flex items-center space-x-3 px-8 py-4 bg-amber-500/20 backdrop-blur-md rounded-full border border-amber-500/30 animate-scale-in" style={{ animationDelay: '0.4s' }}>
-              <Calendar className="w-5 h-5 text-amber-400" />
-              <span className="text-white font-medium">New Classes: 2nd & 4th Thursday • 8 PM Madrid Time</span>
+            <div
+              className="inline-flex items-center gap-3 px-6 py-3 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] animate-scale-in"
+              style={{ animationDelay: '0.4s' }}
+            >
+              <Calendar className="w-4 h-4 text-amber-400/70" />
+              <span className="text-white/40 text-sm font-medium">
+                New Classes: 2nd &amp; 4th Thursday · 8 PM Madrid Time
+              </span>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-scale-in" style={{ animationDelay: '0.6s' }}>
+            <div
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-scale-in"
+              style={{ animationDelay: '0.6s' }}
+            >
               <Link
                 href="/join"
-                className="group relative px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-lg rounded-full transition-all duration-300 transform hover:scale-105 glow overflow-hidden"
+                className="group relative px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-sm font-bold uppercase tracking-wide text-white transition-all duration-300 hover:scale-105 overflow-hidden"
               >
                 <span className="relative z-10">Start Your 7-Day Free Trial</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-amber-600 to-orange-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-amber-600 to-orange-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </Link>
               <a
                 href="#pricing"
-                className="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-bold text-lg rounded-full border-2 border-white/30 hover:border-amber-400 hover:bg-white/20 transition-all duration-300"
+                className="px-8 py-4 border border-white/[0.08] text-white/50 hover:text-white rounded-full text-sm font-bold uppercase tracking-wide transition-all duration-300 hover:border-white/20"
               >
                 View Pricing
               </a>
@@ -200,37 +246,43 @@ export default function PartnerworkPage() {
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-amber-950/10 to-black"></div>
-        
+      {/* ═══════════════════ BENEFITS ═══════════════════ */}
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-white/[0.015] to-black" />
+
+        <div className="absolute top-1/2 right-0 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[100px] animate-float -translate-y-1/2" />
+
         <div className="relative z-10 container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Why Choose Our <span className="text-gradient">Partnerwork Classes?</span>
+          <div className="text-center mb-20 space-y-4">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-6">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                Why Us
+              </span>
+            </div>
+            <p className="text-white/30 text-sm tracking-[0.35em] uppercase">Why Choose Our</p>
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gradient leading-tight">
+              Partnerwork
             </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            <p className="text-white/40 text-lg max-w-2xl mx-auto mt-4">
               Join thousands of couples worldwide improving their bachata with our proven methodology
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {benefits.map((benefit, index) => {
               const Icon = benefit.icon;
               return (
                 <div
                   key={index}
-                  className="group relative p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 hover:border-amber-500/50 transition-all duration-500 transform hover:-translate-y-2 animate-scale-in"
+                  className="group relative p-8 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-500 animate-scale-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-orange-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  
-                  <div className="relative z-10 space-y-4">
-                    <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-                      <Icon className="w-8 h-8 text-white" strokeWidth={1.5} />
+                  <div className="space-y-5">
+                    <div className="inline-flex items-center justify-center w-14 h-14 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08]">
+                      <Icon className="w-6 h-6 text-amber-400/70" strokeWidth={1.5} />
                     </div>
-                    <h3 className="text-xl font-bold text-white">{benefit.title}</h3>
-                    <p className="text-gray-400">{benefit.description}</p>
+                    <h3 className="text-lg font-semibold text-white/80">{benefit.title}</h3>
+                    <p className="text-white/40 text-sm leading-relaxed">{benefit.description}</p>
                   </div>
                 </div>
               );
@@ -239,53 +291,59 @@ export default function PartnerworkPage() {
         </div>
       </section>
 
-      {/* What You'll Learn Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-black"></div>
-        
+      {/* ═══════════════════ WHAT YOU'LL LEARN ═══════════════════ */}
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-black" />
+
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+
         <div className="relative z-10 container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Left: Image/Visual */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="relative">
-              <div className="aspect-square bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl overflow-hidden">
-                <div 
+              <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-white/[0.03] border border-white/[0.06]">
+                <div
                   className="w-full h-full bg-cover bg-center"
                   style={{ backgroundImage: "url('/hero-background.jpg')" }}
-                ></div>
+                />
               </div>
-              <div className="absolute -bottom-6 -right-6 w-64 h-64 bg-yellow-500/20 rounded-full blur-3xl"></div>
+              <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-amber-500/10 rounded-full blur-[100px]" />
             </div>
 
-            {/* Right: Content */}
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                  What You&apos;ll <span className="text-gradient">Learn</span>
-                </h2>
-                <p className="text-xl text-gray-300">
+            <div className="space-y-10">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08]">
+                  <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                    Curriculum
+                  </span>
+                </div>
+                <p className="text-white/30 text-sm tracking-[0.35em] uppercase">What You&apos;ll</p>
+                <h2 className="text-5xl md:text-6xl font-bold text-gradient-fire">Learn</h2>
+                <p className="text-white/40 text-lg">
                   Comprehensive partnerwork training designed for intermediate to advanced dancers
                 </p>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {features.map((feature, index) => (
                   <div
                     key={index}
-                    className="flex items-start space-x-4 group animate-slide-up"
+                    className="flex items-center gap-4 p-4 bg-white/[0.03] border border-white/[0.06] rounded-xl hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-300 group animate-slide-up"
                     style={{ animationDelay: `${index * 0.05}s` }}
                   >
-                    <div className="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 flex items-center justify-center mt-1">
-                      <CheckCircle2 className="w-4 h-4 text-white" strokeWidth={3} />
+                    <div className="flex-shrink-0 w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/15 flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 text-amber-400/70" strokeWidth={2.5} />
                     </div>
-                    <p className="text-gray-300 text-lg group-hover:text-white transition-colors duration-300">{feature}</p>
+                    <p className="text-white/40 group-hover:text-white/70 transition-colors duration-300">
+                      {feature}
+                    </p>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-6">
+              <div className="pt-4">
                 <Link
                   href="/join"
-                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-lg rounded-full transition-all duration-300 transform hover:scale-105 glow"
+                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-sm font-bold uppercase tracking-wide text-white transition-all duration-300 hover:scale-105"
                 >
                   Start Learning Now
                 </Link>
@@ -295,53 +353,66 @@ export default function PartnerworkPage() {
         </div>
       </section>
 
-      {/* Upcoming Classes Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-amber-950/10 to-black"></div>
-        
+      {/* ═══════════════════ UPCOMING CLASSES ═══════════════════ */}
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-white/[0.015] to-black" />
+
+        <div
+          className="absolute top-1/3 left-0 w-[350px] h-[350px] bg-amber-500/10 rounded-full blur-[100px] animate-float"
+          style={{ animationDelay: '0.5s' }}
+        />
+
         <div className="relative z-10 container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Upcoming <span className="text-gradient">Classes</span>
+          <div className="text-center mb-20 space-y-4">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-6">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                Schedule
+              </span>
+            </div>
+            <p className="text-white/30 text-sm tracking-[0.35em] uppercase">Upcoming</p>
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gradient leading-tight">
+              Classes
             </h2>
-            <p className="text-xl text-gray-300">
+            <p className="text-white/40 text-lg max-w-2xl mx-auto mt-4">
               Preview what&apos;s coming next in our partnerwork curriculum
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {upcomingClasses.map((classItem, index) => (
               <div
                 key={classItem.id}
-                className="group relative animate-scale-in"
+                className="group animate-scale-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="relative bg-white/5 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 hover:border-amber-500/50 transition-all duration-500 transform hover:-translate-y-2">
-                  <div className={`relative h-64 bg-gradient-to-br ${classItem.gradient} flex items-center justify-center overflow-hidden`}>
-                    <div className="absolute inset-0 bg-black/30"></div>
-                    <div className="relative z-10 w-20 h-20 bg-black/50 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-white/30 group-hover:scale-110 group-hover:bg-amber-500/80 transition-all duration-300">
-                      <Play className="w-10 h-10 text-white ml-1" fill="currentColor" />
+                <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-500">
+                  <div
+                    className={`relative h-56 bg-gradient-to-br ${classItem.gradient} flex items-center justify-center overflow-hidden`}
+                  >
+                    <div className="absolute inset-0 bg-black/40" />
+                    <div className="relative z-10 w-16 h-16 bg-white/[0.1] backdrop-blur-md rounded-full flex items-center justify-center border border-white/[0.15] group-hover:scale-110 group-hover:bg-white/[0.2] transition-all duration-300">
+                      <Play className="w-7 h-7 text-white ml-0.5" fill="currentColor" />
                     </div>
                   </div>
 
                   <div className="p-6 space-y-4">
-                    <h3 className="text-2xl font-bold text-white group-hover:text-amber-400 transition-colors duration-300">
+                    <h3 className="text-xl font-semibold text-white/80 group-hover:text-white transition-colors duration-300">
                       {classItem.title}
                     </h3>
-                    
-                    <div className="flex items-center justify-between text-sm text-gray-300">
-                      <div className="flex items-center space-x-2">
-                        <Calendar className="w-4 h-4" />
+
+                    <div className="flex items-center justify-between text-white/25 text-sm">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-3.5 h-3.5" />
                         <span>{classItem.date}</span>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Clock className="w-4 h-4" />
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-3.5 h-3.5" />
                         <span>{classItem.duration}</span>
                       </div>
                     </div>
 
                     <div>
-                      <span className="inline-block px-4 py-1.5 bg-amber-500/20 text-amber-300 rounded-full text-sm font-medium border border-amber-500/30">
+                      <span className="inline-block px-4 py-1.5 bg-white/[0.05] rounded-full text-white/50 text-xs font-semibold uppercase tracking-[0.15em] border border-white/[0.08]">
                         {classItem.level}
                       </span>
                     </div>
@@ -353,38 +424,50 @@ export default function PartnerworkPage() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-black"></div>
-        <div className="absolute top-1/3 left-0 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/3 right-0 w-72 h-72 bg-yellow-500/20 rounded-full blur-3xl"></div>
-        
+      {/* ═══════════════════ TESTIMONIALS ═══════════════════ */}
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-black" />
+
+        <div className="absolute top-1/3 left-0 w-[380px] h-[380px] bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+        <div
+          className="absolute bottom-1/4 right-0 w-[320px] h-[320px] bg-amber-500/10 rounded-full blur-[100px] animate-float"
+          style={{ animationDelay: '2s' }}
+        />
+
         <div className="relative z-10 container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              What <span className="text-gradient">Couples Say</span>
+          <div className="text-center mb-20 space-y-4">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-6">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                Testimonials
+              </span>
+            </div>
+            <p className="text-white/30 text-sm tracking-[0.35em] uppercase">What</p>
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gradient leading-tight">
+              Couples Say
             </h2>
-            <p className="text-xl text-gray-300">
+            <p className="text-white/40 text-lg max-w-2xl mx-auto mt-4">
               Join successful dancers improving together
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (
               <div
                 key={index}
-                className="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-amber-500/50 transition-all duration-500 animate-scale-in"
+                className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-500 animate-scale-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="flex items-center space-x-1 mb-4">
+                <div className="flex items-center gap-1 mb-5">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-amber-400" fill="currentColor" />
+                    <Star key={i} className="w-4 h-4 text-amber-400" fill="currentColor" />
                   ))}
                 </div>
-                <p className="text-gray-300 mb-6 leading-relaxed">&ldquo;{testimonial.text}&rdquo;</p>
-                <div>
-                  <p className="text-white font-bold">{testimonial.name}</p>
-                  <p className="text-gray-400 text-sm flex items-center space-x-1">
+                <p className="text-white/40 mb-8 leading-relaxed text-[15px]">
+                  &ldquo;{testimonial.text}&rdquo;
+                </p>
+                <div className="space-y-1">
+                  <p className="text-white/80 font-semibold">{testimonial.name}</p>
+                  <p className="text-white/25 text-sm flex items-center gap-1.5">
                     <Globe className="w-3 h-3" />
                     <span>{testimonial.location}</span>
                   </p>
@@ -395,21 +478,31 @@ export default function PartnerworkPage() {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section id="pricing" className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-amber-950/10 to-black"></div>
-        
+      {/* ═══════════════════ PRICING ═══════════════════ */}
+      <section id="pricing" className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-white/[0.015] to-black" />
+
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[100px] animate-float"
+        />
+
         <div className="relative z-10 container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Simple <span className="text-gradient">Pricing</span>
+          <div className="text-center mb-20 space-y-4">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-6">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                Plans
+              </span>
+            </div>
+            <p className="text-white/30 text-sm tracking-[0.35em] uppercase">Simple</p>
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gradient leading-tight">
+              Pricing
             </h2>
-            <p className="text-xl text-gray-300">
+            <p className="text-white/40 text-lg max-w-2xl mx-auto mt-4">
               Choose the plan that suits you best
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {pricingPlans.map((plan, index) => (
               <div
                 key={plan.id}
@@ -417,54 +510,52 @@ export default function PartnerworkPage() {
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {plan.popular && (
-                  <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 z-20">
-                    <div className="px-6 py-2 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-white font-bold text-sm shadow-lg">
-                      BEST VALUE
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20">
+                    <div className="px-5 py-1.5 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] text-white">
+                      Best Value
                     </div>
                   </div>
                 )}
 
-                <div className={`relative h-full p-8 rounded-2xl border-2 transition-all duration-500 transform hover:scale-105 ${
-                  plan.popular
-                    ? 'border-amber-500 bg-gradient-to-br from-amber-500/10 to-orange-600/10 backdrop-blur-md'
-                    : 'border-white/10 bg-white/5 backdrop-blur-md hover:border-amber-500/50'
-                }`}>
-                  {plan.popular && (
-                    <div className="absolute -inset-1 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl blur-xl opacity-50"></div>
-                  )}
-
+                <div
+                  className={`relative h-full p-8 rounded-2xl transition-all duration-500 hover:scale-[1.02] ${
+                    plan.popular
+                      ? 'border border-amber-500/30 bg-white/[0.05]'
+                      : 'border border-white/[0.06] bg-white/[0.02] hover:border-amber-500/20 hover:bg-white/[0.05]'
+                  }`}
+                >
                   <div className="relative z-10">
-                    <div className="text-center mb-8">
+                    <div className="text-center mb-8 space-y-3">
                       {plan.savings && (
-                        <div className="inline-block px-4 py-1 bg-green-500/20 rounded-full text-green-400 text-sm font-semibold mb-4 border border-green-500/30">
+                        <div className="inline-block px-4 py-1 bg-amber-500/15 rounded-full text-amber-400/70 text-xs font-semibold border border-amber-500/15">
                           {plan.savings}
                         </div>
                       )}
-                      <h3 className="text-3xl font-bold text-white mb-2">{plan.name}</h3>
-                      <div className="flex items-baseline justify-center space-x-2 mb-2">
+                      <h3 className="text-2xl font-bold text-white/80">{plan.name}</h3>
+                      <div className="flex items-baseline justify-center gap-1">
                         <span className="text-5xl font-bold text-gradient">€{plan.price}</span>
                       </div>
-                      <p className="text-gray-400">per {plan.period}</p>
-                      <p className="text-amber-400 font-semibold mt-2">{plan.trial}</p>
+                      <p className="text-white/25 text-sm">per {plan.period}</p>
+                      <p className="text-amber-400/70 text-sm font-semibold">{plan.trial}</p>
                     </div>
 
-                    <ul className="space-y-4 mb-8">
+                    <ul className="space-y-3 mb-8">
                       {plan.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-start space-x-3">
-                          <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 flex items-center justify-center mt-0.5">
-                            <CheckCircle2 className="w-3 h-3 text-white" strokeWidth={3} />
+                        <li key={idx} className="flex items-center gap-3">
+                          <div className="flex-shrink-0 w-5 h-5 rounded-full bg-amber-500/15 border border-amber-500/15 flex items-center justify-center">
+                            <CheckCircle2 className="w-3 h-3 text-amber-400/70" strokeWidth={2.5} />
                           </div>
-                          <span className="text-gray-300 text-sm">{feature}</span>
+                          <span className="text-white/40 text-sm">{feature}</span>
                         </li>
                       ))}
                     </ul>
 
                     <Link
                       href={`/join?plan=partnerwork-${plan.name.toLowerCase()}`}
-                      className={`block w-full py-4 text-center font-bold rounded-xl transition-all duration-300 transform hover:scale-105 ${
+                      className={`block w-full py-4 text-center rounded-full text-sm font-bold uppercase tracking-wide transition-all duration-300 hover:scale-105 ${
                         plan.popular
-                          ? 'bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white glow'
-                          : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
+                          ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white'
+                          : 'border border-white/[0.08] text-white/50 hover:text-white hover:border-white/20'
                       }`}
                     >
                       Start Free Trial
@@ -475,78 +566,67 @@ export default function PartnerworkPage() {
             ))}
           </div>
 
-          <div className="text-center mt-12 text-gray-400">
-            <p>✓ Cancel anytime · No hidden fees · Auto-renews</p>
-            <p className="mt-2">Access to all classes from the previous 12 months</p>
+          <div className="text-center mt-14 space-y-2">
+            <p className="text-white/25 text-sm">Cancel anytime · No hidden fees · Auto-renews</p>
+            <p className="text-white/25 text-sm">Access to all classes from the previous 12 months</p>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-black"></div>
-        
+      {/* ═══════════════════ FAQ ═══════════════════ */}
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-black" />
+
         <div className="relative z-10 container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Frequently Asked <span className="text-gradient">Questions</span>
+          <div className="text-center mb-20 space-y-4">
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-6">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                Support
+              </span>
+            </div>
+            <p className="text-white/30 text-sm tracking-[0.35em] uppercase">Frequently Asked</p>
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gradient leading-tight">
+              Questions
             </h2>
-            <p className="text-xl text-gray-300">
+            <p className="text-white/40 text-lg max-w-2xl mx-auto mt-4">
               Have questions? We&apos;ve got answers
             </p>
           </div>
 
-          <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              {
-                q: "What is included in the Partner Work subscription?",
-                a: "Your subscription includes 2 new classes per month (uploaded on the 2nd and 4th Thursday at 8 PM Madrid Time), access to all classes from the previous 12 months, classes in both English and Spanish, and the ability to watch anytime, anywhere."
-              },
-              {
-                q: "What level do I need to be?",
-                a: "Our Partner Work classes are designed for intermediate level and upwards. You should be comfortable with basic bachata steps and ready to advance your partnerwork skills."
-              },
-              {
-                q: "Can I watch previous classes?",
-                a: "Yes! With your subscription, you get access to all classes from the previous 12 months. You can watch them as many times as you want while your subscription is active."
-              },
-              {
-                q: "How do I cancel my subscription?",
-                a: "You can cancel anytime from your Dashboard → Purchase → Membership → Cancel Membership. Your subscription will not auto-renew after cancellation. Please note there are no refunds for partially unused periods."
-              },
-              {
-                q: "Do I need a partner to take these classes?",
-                a: "While having a partner is ideal, you can practice the leading or following techniques individually and apply them with different partners during social dancing."
-              },
-            ].map((faq, index) => (
+          <div className="max-w-3xl mx-auto space-y-3">
+            {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="bg-white/5 backdrop-blur-md rounded-xl border border-white/10 overflow-hidden animate-scale-in"
+                className="bg-white/[0.03] border border-white/[0.06] rounded-xl overflow-hidden animate-scale-in"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
                 <button
                   onClick={() => setActiveFaq(activeFaq === index ? null : index)}
-                  className="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-white/5 transition-colors duration-300"
+                  className="w-full px-7 py-5 text-left flex items-center justify-between hover:bg-white/[0.03] transition-colors duration-300"
                 >
-                  <span className="text-lg font-semibold text-white pr-8">{faq.q}</span>
-                  <div className={`transform transition-transform duration-300 ${activeFaq === index ? 'rotate-180' : ''}`}>
-                    <svg className="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
+                  <span className="text-[15px] font-semibold text-white/80 pr-8">{faq.q}</span>
+                  <ChevronDown
+                    className={`w-5 h-5 text-amber-400/60 flex-shrink-0 transition-transform duration-300 ${
+                      activeFaq === index ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
-                <div className={`overflow-hidden transition-all duration-300 ${activeFaq === index ? 'max-h-96' : 'max-h-0'}`}>
-                  <p className="px-8 pb-6 text-gray-300 leading-relaxed">{faq.a}</p>
+                <div
+                  className={`overflow-hidden transition-all duration-300 ${
+                    activeFaq === index ? 'max-h-96' : 'max-h-0'
+                  }`}
+                >
+                  <p className="px-7 pb-5 text-white/40 leading-relaxed text-[15px]">{faq.a}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="text-center mt-12">
-            <p className="text-gray-400 mb-4">Still have questions?</p>
+          <div className="text-center mt-14">
+            <p className="text-white/25 text-sm mb-3">Still have questions?</p>
             <a
               href="mailto:info@marcoysara.com"
-              className="inline-flex items-center text-amber-400 hover:text-amber-300 font-semibold transition-colors duration-300"
+              className="inline-flex items-center text-amber-400/70 hover:text-amber-400 text-sm font-semibold transition-colors duration-300"
             >
               Email us at info@marcoysara.com
             </a>
@@ -554,30 +634,41 @@ export default function PartnerworkPage() {
         </div>
       </section>
 
-      {/* Final CTA Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-amber-950/20 to-black"></div>
-        <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
-        
+      {/* ═══════════════════ FINAL CTA ═══════════════════ */}
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-white/[0.015] to-black" />
+
+        <div className="absolute inset-0 noise pointer-events-none" />
+
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[100px] animate-float"
+        />
+
         <div className="relative z-10 container mx-auto px-6 text-center">
-          <div className="max-w-4xl mx-auto space-y-8">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-              Ready to Transform Your <br />
-              <span className="text-gradient">Partnerwork?</span>
-            </h2>
-            <p className="text-xl md:text-2xl text-gray-300">
-              Join thousands of couples worldwide learning from World Champions Marco & Sara
+          <div className="max-w-4xl mx-auto space-y-10">
+            <div className="space-y-4">
+              <p className="text-white/30 text-sm tracking-[0.35em] uppercase">Ready to Transform Your</p>
+              <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gradient-fire leading-tight">
+                Partnerwork
+              </h2>
+            </div>
+
+            <p className="text-lg md:text-xl text-white/40 max-w-2xl mx-auto">
+              Join thousands of couples worldwide learning from World Champions Marco &amp; Sara
             </p>
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/join"
-                className="px-10 py-5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xl rounded-full transition-all duration-300 transform hover:scale-105 glow"
+                className="group relative px-10 py-5 bg-gradient-to-r from-amber-500 to-orange-600 rounded-full text-sm font-bold uppercase tracking-wide text-white transition-all duration-300 hover:scale-105 overflow-hidden"
               >
-                Start Your 7-Day Free Trial
+                <span className="relative z-10">Start Your 7-Day Free Trial</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-amber-600 to-orange-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </Link>
             </div>
-            <p className="text-gray-400 text-sm">
-              No credit card required • Cancel anytime • Join risk-free
+
+            <p className="text-white/25 text-sm">
+              No credit card required · Cancel anytime · Join risk-free
             </p>
           </div>
         </div>
@@ -587,4 +678,3 @@ export default function PartnerworkPage() {
     </main>
   );
 }
-

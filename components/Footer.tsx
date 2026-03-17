@@ -4,223 +4,120 @@ import { Instagram, Facebook, Youtube, Music } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
+const socials = [
+  { href: "https://instagram.com/marcoysaraoficial", Icon: Instagram, label: "Instagram" },
+  { href: "https://facebook.com/marcoysara", Icon: Facebook, label: "Facebook" },
+  { href: "https://youtube.com/@marcoysara", Icon: Youtube, label: "YouTube" },
+  { href: "https://tiktok.com/@marcoysara", Icon: Music, label: "TikTok" },
+];
+
+const classLinks = [
+  { href: '/partnerwork', label: 'Partnerwork' },
+  { href: '/mens-styling', label: "Men's Styling" },
+  { href: '/ladies-styling', label: "Lady's Styling" },
+  { href: '/musicality', label: 'Musicality' },
+  { href: '/grupo-esencia', label: 'Grupo Esencia' },
+];
+
+const companyLinks = [
+  { href: '/about', label: 'About Us' },
+  { href: '/instructors', label: 'Instructors' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/careers', label: 'Careers' },
+];
+
+const supportLinks = [
+  { href: '/faq', label: 'FAQ' },
+  { href: '/help', label: 'Help Center' },
+  { href: '/gift-card', label: 'Buy a Gift Card' },
+  { href: '/redeem', label: 'Redeem Gift Card' },
+  { href: '/terms', label: 'Terms of Service' },
+  { href: '/privacy', label: 'Privacy Policy' },
+];
+
 export default function Footer() {
   return (
-    <footer className="relative py-16 overflow-hidden border-t border-white/10">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black to-purple-950/20"></div>
+    <footer className="relative pt-20 pb-10 overflow-hidden">
+      <div className="absolute inset-0 bg-black" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
 
-      {/* Content */}
       <div className="relative z-10 container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        {/* ── Grid ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="space-y-5">
             <Link href="/" className="inline-block group">
-              <div className="relative h-16 w-auto">
-                <Image
-                  src="/logo.png"
-                  alt="Marco & Sara"
-                  width={200}
-                  height={64}
-                  className="h-full w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-                />
+              <div className="relative h-12 w-auto">
+                <Image src="/logo.png" alt="Marco & Sara" width={160} height={48} className="h-full w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-white/25 text-sm leading-relaxed font-light max-w-xs">
               Where movement meets music. Master the art of Bachata with world-renowned instructors.
             </p>
-            <div className="flex space-x-4">
-              <a
-                href="https://instagram.com/marcoysaraoficial"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 flex items-center justify-center transition-all duration-300 transform hover:scale-110 group"
-              >
-                <Instagram className="w-5 h-5 text-white" />
-              </a>
-              <a
-                href="https://facebook.com/marcoysara"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 flex items-center justify-center transition-all duration-300 transform hover:scale-110 group"
-              >
-                <Facebook className="w-5 h-5 text-white" />
-              </a>
-              <a
-                href="https://youtube.com/@marcoysara"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 flex items-center justify-center transition-all duration-300 transform hover:scale-110 group"
-              >
-                <Youtube className="w-5 h-5 text-white" />
-              </a>
-              <a
-                href="https://tiktok.com/@marcoysara"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-pink-500 hover:to-purple-600 flex items-center justify-center transition-all duration-300 transform hover:scale-110 group"
-              >
-                <Music className="w-5 h-5 text-white" />
-              </a>
+            <div className="flex space-x-3">
+              {socials.map(({ href, Icon, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="w-9 h-9 rounded-full bg-white/[0.04] border border-white/[0.06] hover:border-amber-500/20 hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300"
+                >
+                  <Icon className="w-4 h-4 text-white/30 hover:text-white/60" />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Classes */}
           <div>
-            <h4 className="text-white font-bold mb-4">Classes</h4>
+            <h4 className="text-[11px] font-semibold text-white/40 uppercase tracking-[0.2em] mb-5">Classes</h4>
             <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/partnerwork"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Partnerwork
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/mens-styling"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Men&apos;s Styling
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/ladies-styling"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Lady&apos;s Styling
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/musicality"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Musicality
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/grupo-esencia"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Grupo Esencia
-                </Link>
-              </li>
+              {classLinks.map(l => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-white/25 hover:text-white/60 transition-colors duration-300 text-sm font-light">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Company */}
           <div>
-            <h4 className="text-white font-bold mb-4">Company</h4>
+            <h4 className="text-[11px] font-semibold text-white/40 uppercase tracking-[0.2em] mb-5">Company</h4>
             <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/about"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/instructors"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Instructors
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/careers"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Careers
-                </Link>
-              </li>
+              {companyLinks.map(l => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-white/25 hover:text-white/60 transition-colors duration-300 text-sm font-light">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Support */}
           <div>
-            <h4 className="text-white font-bold mb-4">Support</h4>
+            <h4 className="text-[11px] font-semibold text-white/40 uppercase tracking-[0.2em] mb-5">Support</h4>
             <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/faq"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/help"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Help Center
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/gift-card"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Buy a Gift Card
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/redeem"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Redeem Gift Card
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy"
-                  className="text-gray-400 hover:text-pink-400 transition-colors duration-300 text-sm"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
+              {supportLinks.map(l => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-white/25 hover:text-white/60 transition-colors duration-300 text-sm font-light">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} Marco & Sara. All rights reserved.
-          </p>
-          <p className="text-gray-500 text-sm">
+        {/* ── Bottom bar ── */}
+        <div className="pt-8 border-t border-white/[0.04] flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
+          <p className="text-white/15 text-xs">&copy; {new Date().getFullYear()} Marco & Sara. All rights reserved.</p>
+          <p className="text-white/15 text-xs">
             Designed & Developed by <span className="text-gradient font-semibold">Smarty</span>
           </p>
         </div>
@@ -228,5 +125,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-

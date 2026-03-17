@@ -1,155 +1,259 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Heart, Award, Users, Globe, Music, Star, ArrowRight, Play, TrendingUp } from "lucide-react";
+import {
+  Heart,
+  Award,
+  Users,
+  Globe,
+  Music,
+  Star,
+  ArrowRight,
+  Play,
+  TrendingUp,
+} from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export default function AboutPage() {
+  const [scrollY, setScrollY] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
+
   const achievements = [
     {
       icon: Award,
       number: "50+",
       label: "International Events",
-      description: "Performed and taught worldwide"
+      description: "Performed and taught worldwide",
     },
     {
       icon: Users,
       number: "100K+",
       label: "Students Globally",
-      description: "Inspired dancers everywhere"
+      description: "Inspired dancers everywhere",
     },
     {
       icon: Music,
       number: "500+",
       label: "Classes Created",
-      description: "Comprehensive curriculum"
+      description: "Comprehensive curriculum",
     },
     {
       icon: Star,
       number: "15+",
       label: "Years Experience",
-      description: "Masters of the art"
-    }
+      description: "Masters of the art",
+    },
   ];
 
   const values = [
     {
       title: "Musicality First",
-      description: "We believe in dancing to the music, not just the beat. Every movement tells the story of the song.",
+      description:
+        "We believe in dancing to the music, not just the beat. Every movement tells the story of the song.",
       icon: Music,
-      color: "from-purple-500 to-pink-500"
     },
     {
       title: "Connection & Flow",
-      description: "Partner work is a conversation. We teach the language of connection through subtle leading and following.",
+      description:
+        "Partner work is a conversation. We teach the language of connection through subtle leading and following.",
       icon: Heart,
-      color: "from-red-500 to-orange-500"
     },
     {
       title: "Individual Expression",
-      description: "Your style is your signature. We help you discover and develop your unique voice in dance.",
+      description:
+        "Your style is your signature. We help you discover and develop your unique voice in dance.",
       icon: TrendingUp,
-      color: "from-amber-500 to-yellow-500"
     },
     {
       title: "Global Community",
-      description: "Dance connects us all. We're building a worldwide family of passionate bachata lovers.",
+      description:
+        "Dance connects us all. We're building a worldwide family of passionate bachata lovers.",
       icon: Globe,
-      color: "from-blue-500 to-cyan-500"
-    }
+    },
   ];
 
   return (
     <div className="min-h-screen bg-black">
       <Header />
-      
-      {/* Hero Section */}
+
+      {/* ── Hero ── */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
+        {/* Parallax background */}
         <div className="absolute inset-0">
-          <Image
-            src="/hero-background.jpg"
-            alt="Marco & Sara"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black"></div>
+          <div
+            className="absolute inset-0 will-change-transform"
+            style={{
+              transform: `translateY(${scrollY * 0.25}px) scale(1.1)`,
+            }}
+          >
+            <Image
+              src="/hero-background.jpg"
+              alt="Marco & Sara"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black" />
         </div>
 
-        {/* Floating Orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
+        {/* Grain */}
+        <div className="absolute inset-0 noise pointer-events-none" />
 
-        {/* Content */}
+        {/* Floating orbs */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+        <div
+          className="absolute bottom-20 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-[100px] animate-float"
+          style={{ animationDelay: "2s" }}
+        />
+
+        {/* Content — staggered reveal */}
         <div className="relative z-10 container mx-auto px-6 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-8"
+            initial={{ opacity: 0 }}
+            animate={isVisible ? { opacity: 1 } : {}}
+            transition={{ duration: 0.6 }}
+            className="space-y-10"
           >
-            <div className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-xl rounded-full border border-amber-500/40 mb-6">
-              <Heart className="w-4 h-4 text-amber-400" fill="currentColor" />
-              <span className="text-amber-300 font-bold text-sm uppercase tracking-widest">Our Story</span>
-            </div>
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="flex justify-center"
+            >
+              <div className="inline-flex items-center space-x-2 px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08]">
+                <Heart className="w-3.5 h-3.5 text-amber-400" fill="currentColor" />
+                <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                  About Us
+                </span>
+              </div>
+            </motion.div>
 
-            <h1 className="text-6xl md:text-7xl lg:text-8xl font-black text-white leading-tight tracking-tight">
-              Marco & Sara
-            </h1>
+            {/* Editorial heading */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.25 }}
+            >
+              <p className="text-[11px] text-white/30 tracking-[0.35em] uppercase font-medium mb-4">
+                Our
+              </p>
+              <h1 className="text-8xl md:text-9xl lg:text-[11rem] font-black leading-[0.85] tracking-tight text-gradient">
+                Story
+              </h1>
+            </motion.div>
 
-            <p className="text-2xl md:text-3xl text-gradient font-bold max-w-3xl mx-auto leading-tight">
-              Where Movement Meets Music, Where Passion Meets Purpose
-            </p>
+            {/* Sub-heading */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.45 }}
+              className="text-lg md:text-xl text-white/40 max-w-2xl mx-auto leading-relaxed font-light"
+            >
+              Two souls united by dance, inspiring thousands to discover the
+              magic of bachata through musicality, connection, and authentic
+              expression.
+            </motion.p>
 
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Two souls united by dance, inspiring thousands to discover the magic of bachata through musicality, connection, and authentic expression.
-            </p>
-
-            <div className="flex items-center justify-center space-x-4 pt-6">
+            {/* Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.6 }}
+              className="flex items-center justify-center gap-4 pt-4"
+            >
               <Link
                 href="/join"
-                className="inline-flex items-center space-x-2 px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-lg rounded-full transition-all duration-300 transform hover:scale-105 glow"
+                className="inline-flex items-center space-x-2 px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-semibold text-sm rounded-full transition-all duration-300 transform hover:scale-[1.03]"
               >
                 <span>Join Our Journey</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <button className="inline-flex items-center space-x-2 px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-bold text-lg rounded-full transition-all duration-300">
-                <Play className="w-5 h-5" />
-                <span>Watch Story</span>
+              <button className="inline-flex items-center space-x-2 px-8 py-4 border border-white/[0.08] text-white/50 hover:text-white hover:bg-white/[0.05] rounded-full transition-all duration-300">
+                <Play className="w-4 h-4" />
+                <span className="font-semibold text-sm">Watch Story</span>
               </button>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-amber-500 rounded-full flex justify-center p-2">
-            <div className="w-1 h-3 bg-amber-500 rounded-full animate-pulse"></div>
+        {/* Scroll indicator */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+          <div className="flex flex-col items-center space-y-2">
+            <span className="text-[9px] uppercase tracking-[0.3em] text-white/15 font-medium">
+              Scroll
+            </span>
+            <div className="w-[1px] h-8 bg-gradient-to-b from-white/20 to-transparent relative overflow-hidden">
+              <div className="absolute inset-0 w-full bg-gradient-to-b from-amber-400/60 to-transparent animate-pulse" />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Their Story */}
+      {/* ── Their Story / Achievements ── */}
       <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black"></div>
-        
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-white/[0.015] to-black" />
+
+        {/* Floating orb */}
+        <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[100px] animate-float -translate-y-1/2" />
+
         <div className="relative z-10 container mx-auto px-6">
+          {/* Section heading */}
           <div className="max-w-4xl mx-auto text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-black text-white mb-8">
-              The <span className="text-gradient">Journey</span>
-            </h2>
-            <p className="text-xl text-gray-300 leading-relaxed">
-              What started as a shared passion for music and movement has evolved into a global mission to redefine how bachata is taught, felt, and experienced. Marco & Sara have traveled the world, not just to perform, but to connect—to share their philosophy that dance is more than steps, it&apos;s a conversation with music, with your partner, and with yourself.
-            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-8"
+            >
+              <div className="inline-flex items-center px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-8">
+                <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                  Milestones
+                </span>
+              </div>
+              <p className="text-[11px] text-white/30 tracking-[0.35em] uppercase font-medium mb-3">
+                The
+              </p>
+              <h2 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-gradient">
+                Journey
+              </h2>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 }}
+              className="text-base md:text-lg text-white/40 leading-relaxed font-light"
+            >
+              What started as a shared passion for music and movement has
+              evolved into a global mission to redefine how bachata is taught,
+              felt, and experienced. Marco &amp; Sara have traveled the world,
+              not just to perform, but to connect—to share their philosophy
+              that dance is more than steps, it&apos;s a conversation with
+              music, with your partner, and with yourself.
+            </motion.p>
           </div>
 
-          {/* Achievements Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+          {/* Achievements grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {achievements.map((achievement, index) => (
               <motion.div
                 key={index}
@@ -159,17 +263,19 @@ export default function AboutPage() {
                 viewport={{ once: true }}
                 className="relative group"
               >
-                <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-amber-500/50 transition-all duration-300 transform hover:-translate-y-2">
-                  <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <achievement.icon className="w-8 h-8 text-white" />
+                <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-500">
+                  {/* Icon pill */}
+                  <div className="inline-flex items-center justify-center w-12 h-12 bg-white/[0.05] border border-white/[0.06] rounded-full mb-6 group-hover:border-amber-500/20 transition-colors duration-300">
+                    <achievement.icon className="w-5 h-5 text-amber-400" />
                   </div>
-                  <div className="text-5xl font-black text-gradient mb-2">
+
+                  <div className="text-4xl font-black text-gradient mb-1">
                     {achievement.number}
                   </div>
-                  <div className="text-xl font-bold text-white mb-2">
+                  <div className="text-sm font-semibold text-white/80 mb-1.5">
                     {achievement.label}
                   </div>
-                  <p className="text-gray-400 text-sm">
+                  <p className="text-xs text-white/25">
                     {achievement.description}
                   </p>
                 </div>
@@ -179,16 +285,47 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Individual Profiles */}
+      {/* ── Individual Profiles ── */}
       <section className="relative py-32 overflow-hidden bg-black">
-        <div className="container mx-auto px-6">
-          {/* Sara's Profile */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32 max-w-7xl mx-auto">
+        <div className="absolute inset-0 noise pointer-events-none opacity-40" />
+
+        {/* Floating orbs */}
+        <div className="absolute top-40 right-0 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+        <div
+          className="absolute bottom-40 left-0 w-[350px] h-[350px] bg-amber-500/10 rounded-full blur-[100px] animate-float"
+          style={{ animationDelay: "3s" }}
+        />
+
+        <div className="relative z-10 container mx-auto px-6">
+          {/* Section heading */}
+          <div className="text-center mb-24">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="inline-flex items-center px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-8">
+                <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                  The Artists
+                </span>
+              </div>
+              <p className="text-[11px] text-white/30 tracking-[0.35em] uppercase font-medium mb-3">
+                Meet
+              </p>
+              <h2 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-gradient-fire">
+                Marco &amp; Sara
+              </h2>
+            </motion.div>
+          </div>
+
+          {/* Sara */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-40 max-w-7xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative h-[600px] rounded-3xl overflow-hidden group"
+              transition={{ duration: 0.7 }}
+              className="relative h-[600px] rounded-2xl overflow-hidden group"
             >
               <Image
                 src="/category-sara.jpg"
@@ -196,97 +333,133 @@ export default function AboutPage() {
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8">
-                <h3 className="text-5xl font-black text-white mb-2">Sara Panero</h3>
-                <p className="text-2xl text-amber-400 font-bold">The Artistic Soul</p>
+                <div className="inline-flex items-center px-4 py-1.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-4">
+                  <span className="text-[10px] uppercase tracking-wider text-white/50 font-semibold">
+                    Founder &amp; Instructor
+                  </span>
+                </div>
+                <h3 className="text-4xl md:text-5xl font-black text-white/90 mb-1">
+                  Sara Panero
+                </h3>
+                <p className="text-lg text-amber-400 font-semibold">
+                  The Artistic Soul
+                </p>
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.15 }}
               className="space-y-6"
             >
-              <div className="inline-block px-4 py-2 bg-pink-500/20 rounded-full border border-pink-500/40">
-                <span className="text-pink-300 font-bold text-sm uppercase tracking-wider">Founder & Instructor</span>
+              <div>
+                <p className="text-[11px] text-white/30 tracking-[0.35em] uppercase font-medium mb-3">
+                  Elegance in
+                </p>
+                <h3 className="text-4xl md:text-5xl font-black tracking-tight text-gradient">
+                  Motion
+                </h3>
               </div>
 
-              <h3 className="text-4xl font-black text-white">
-                Elegance in <span className="text-gradient">Motion</span>
-              </h3>
-
-              <p className="text-lg text-gray-300 leading-relaxed">
-                Sara brings a unique blend of classical dance training and bachata sensuality to create a style that&apos;s both technically precise and emotionally captivating. With a background in contemporary and ballet, she&apos;s revolutionized the way ladies&apos; styling is taught, emphasizing fluidity, grace, and musical interpretation.
+              <p className="text-base text-white/40 leading-relaxed">
+                Sara brings a unique blend of classical dance training and
+                bachata sensuality to create a style that&apos;s both
+                technically precise and emotionally captivating. With a
+                background in contemporary and ballet, she&apos;s
+                revolutionized the way ladies&apos; styling is taught,
+                emphasizing fluidity, grace, and musical interpretation.
               </p>
 
-              <p className="text-lg text-gray-300 leading-relaxed">
-                Known for her ability to break down complex movements into digestible techniques, Sara has become one of the most sought-after female instructors in the bachata world. Her &ldquo;Niveles&rdquo; choreographies have inspired thousands of dancers to push their creative boundaries.
+              <p className="text-base text-white/40 leading-relaxed">
+                Known for her ability to break down complex movements into
+                digestible techniques, Sara has become one of the most
+                sought-after female instructors in the bachata world. Her
+                &ldquo;Niveles&rdquo; choreographies have inspired thousands of
+                dancers to push their creative boundaries.
               </p>
 
               <div className="space-y-3 pt-4">
-                <div className="flex items-center space-x-3">
-                  <Star className="w-5 h-5 text-amber-400" fill="currentColor" />
-                  <span className="text-white font-semibold">Specializes in Ladies&apos; Styling & Musicality</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Star className="w-5 h-5 text-amber-400" fill="currentColor" />
-                  <span className="text-white font-semibold">Creator of Grupo Esencia</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Star className="w-5 h-5 text-amber-400" fill="currentColor" />
-                  <span className="text-white font-semibold">International Workshop Leader</span>
-                </div>
+                {[
+                  "Specializes in Ladies' Styling & Musicality",
+                  "Creator of Grupo Esencia",
+                  "International Workshop Leader",
+                ].map((item) => (
+                  <div key={item} className="flex items-center space-x-3">
+                    <div className="flex-shrink-0 w-7 h-7 bg-amber-500/15 border border-amber-500/15 rounded-full flex items-center justify-center">
+                      <Star className="w-3.5 h-3.5 text-amber-400/70" fill="currentColor" />
+                    </div>
+                    <span className="text-sm text-white/60 font-medium">
+                      {item}
+                    </span>
+                  </div>
+                ))}
               </div>
             </motion.div>
           </div>
 
-          {/* Marco's Profile */}
+          {/* Marco */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.15 }}
               className="space-y-6 order-2 lg:order-1"
             >
-              <div className="inline-block px-4 py-2 bg-blue-500/20 rounded-full border border-blue-500/40">
-                <span className="text-blue-300 font-bold text-sm uppercase tracking-wider">Founder & Instructor</span>
+              <div>
+                <p className="text-[11px] text-white/30 tracking-[0.35em] uppercase font-medium mb-3">
+                  Power &amp;
+                </p>
+                <h3 className="text-4xl md:text-5xl font-black tracking-tight text-gradient">
+                  Precision
+                </h3>
               </div>
 
-              <h3 className="text-4xl font-black text-white">
-                Power & <span className="text-gradient">Precision</span>
-              </h3>
-
-              <p className="text-lg text-gray-300 leading-relaxed">
-                Marco Espejo is a powerhouse of creativity and technical mastery. His background in various dance styles, combined with his deep understanding of musicality, has made him one of the most innovative choreographers in the bachata scene. Marco&apos;s teaching style is dynamic, energetic, and always evolving.
+              <p className="text-base text-white/40 leading-relaxed">
+                Marco Espejo is a powerhouse of creativity and technical
+                mastery. His background in various dance styles, combined with
+                his deep understanding of musicality, has made him one of the
+                most innovative choreographers in the bachata scene.
+                Marco&apos;s teaching style is dynamic, energetic, and always
+                evolving.
               </p>
 
-              <p className="text-lg text-gray-300 leading-relaxed">
-                With a natural ability to connect with students of all levels, Marco focuses on building strong foundations while encouraging dancers to develop their own unique style. His partnership work emphasizes clean leading, musicality, and creating memorable moments on the dance floor.
+              <p className="text-base text-white/40 leading-relaxed">
+                With a natural ability to connect with students of all levels,
+                Marco focuses on building strong foundations while encouraging
+                dancers to develop their own unique style. His partnership work
+                emphasizes clean leading, musicality, and creating memorable
+                moments on the dance floor.
               </p>
 
               <div className="space-y-3 pt-4">
-                <div className="flex items-center space-x-3">
-                  <Star className="w-5 h-5 text-amber-400" fill="currentColor" />
-                  <span className="text-white font-semibold">Expert in Partner Work & Leading</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Star className="w-5 h-5 text-amber-400" fill="currentColor" />
-                  <span className="text-white font-semibold">Innovative Choreographer</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Star className="w-5 h-5 text-amber-400" fill="currentColor" />
-                  <span className="text-white font-semibold">World-Renowned Performer</span>
-                </div>
+                {[
+                  "Expert in Partner Work & Leading",
+                  "Innovative Choreographer",
+                  "World-Renowned Performer",
+                ].map((item) => (
+                  <div key={item} className="flex items-center space-x-3">
+                    <div className="flex-shrink-0 w-7 h-7 bg-amber-500/15 border border-amber-500/15 rounded-full flex items-center justify-center">
+                      <Star className="w-3.5 h-3.5 text-amber-400/70" fill="currentColor" />
+                    </div>
+                    <span className="text-sm text-white/60 font-medium">
+                      {item}
+                    </span>
+                  </div>
+                ))}
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="relative h-[600px] rounded-3xl overflow-hidden group order-1 lg:order-2"
+              transition={{ duration: 0.7 }}
+              className="relative h-[600px] rounded-2xl overflow-hidden group order-1 lg:order-2"
             >
               <Image
                 src="/category-marco.jpg"
@@ -294,31 +467,65 @@ export default function AboutPage() {
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8">
-                <h3 className="text-5xl font-black text-white mb-2">Marco Espejo</h3>
-                <p className="text-2xl text-amber-400 font-bold">The Creative Force</p>
+                <div className="inline-flex items-center px-4 py-1.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-4">
+                  <span className="text-[10px] uppercase tracking-wider text-white/50 font-semibold">
+                    Founder &amp; Instructor
+                  </span>
+                </div>
+                <h3 className="text-4xl md:text-5xl font-black text-white/90 mb-1">
+                  Marco Espejo
+                </h3>
+                <p className="text-lg text-amber-400 font-semibold">
+                  The Creative Force
+                </p>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Teaching Philosophy */}
+      {/* ── Philosophy ── */}
       <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-gray-900 to-black"></div>
-        
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-white/[0.015] to-black" />
+
+        <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+
         <div className="relative z-10 container mx-auto px-6">
+          {/* Section heading */}
           <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-black text-white mb-6">
-              Our <span className="text-gradient">Philosophy</span>
-            </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              More than just teaching steps, we&apos;re cultivating artists who understand the deeper language of dance.
-            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="inline-flex items-center px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-8">
+                <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                  What We Believe
+                </span>
+              </div>
+              <p className="text-[11px] text-white/30 tracking-[0.35em] uppercase font-medium mb-3">
+                Our
+              </p>
+              <h2 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-gradient">
+                Philosophy
+              </h2>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15 }}
+              className="text-base md:text-lg text-white/40 max-w-2xl mx-auto mt-6 font-light"
+            >
+              More than just teaching steps, we&apos;re cultivating artists who
+              understand the deeper language of dance.
+            </motion.p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {values.map((value, index) => (
               <motion.div
                 key={index}
@@ -326,21 +533,19 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="group relative"
+                className="group"
               >
-                <div className="relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-amber-500/50 transition-all duration-500 overflow-hidden">
-                  {/* Gradient Accent */}
-                  <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${value.color}`}></div>
-                  
-                  <div className={`w-16 h-16 bg-gradient-to-br ${value.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                    <value.icon className="w-8 h-8 text-white" />
+                <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 hover:border-amber-500/20 hover:bg-white/[0.05] transition-all duration-500">
+                  {/* Icon pill */}
+                  <div className="inline-flex items-center justify-center w-12 h-12 bg-white/[0.05] border border-white/[0.06] rounded-full mb-6 group-hover:border-amber-500/20 transition-colors duration-300">
+                    <value.icon className="w-5 h-5 text-amber-400" />
                   </div>
 
-                  <h3 className="text-2xl font-bold text-white mb-4">
+                  <h3 className="text-xl font-bold text-white/80 mb-3">
                     {value.title}
                   </h3>
 
-                  <p className="text-gray-300 leading-relaxed">
+                  <p className="text-sm text-white/40 leading-relaxed">
                     {value.description}
                   </p>
                 </div>
@@ -350,37 +555,52 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Final CTA */}
+      {/* ── CTA ── */}
       <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 to-orange-500/20"></div>
-        
+        <div className="absolute inset-0 bg-black" />
+
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[100px] animate-float" />
+        <div className="absolute inset-0 noise pointer-events-none opacity-30" />
+
         <div className="relative z-10 container mx-auto px-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-4xl mx-auto space-y-8"
+            className="max-w-3xl mx-auto space-y-8"
           >
-            <h2 className="text-5xl md:text-6xl font-black text-white">
-              Ready to Begin Your <span className="text-gradient">Transformation?</span>
-            </h2>
+            <div className="inline-flex items-center px-5 py-2.5 bg-white/[0.05] backdrop-blur-md rounded-full border border-white/[0.08] mb-4">
+              <span className="text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em]">
+                Get Started
+              </span>
+            </div>
 
-            <p className="text-2xl text-gray-300 leading-relaxed">
-              Join thousands of dancers worldwide who have discovered the joy of authentic bachata expression with Marco & Sara.
+            <div>
+              <p className="text-[11px] text-white/30 tracking-[0.35em] uppercase font-medium mb-3">
+                Begin Your
+              </p>
+              <h2 className="text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-gradient-fire">
+                Transformation
+              </h2>
+            </div>
+
+            <p className="text-base md:text-lg text-white/40 leading-relaxed font-light max-w-2xl mx-auto">
+              Join thousands of dancers worldwide who have discovered the joy of
+              authentic bachata expression with Marco &amp; Sara.
             </p>
 
-            <div className="flex items-center justify-center space-x-4 pt-6">
+            <div className="flex items-center justify-center gap-4 pt-6">
               <Link
                 href="/join"
-                className="inline-flex items-center space-x-2 px-10 py-5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xl rounded-full transition-all duration-300 transform hover:scale-105 glow"
+                className="inline-flex items-center space-x-2 px-10 py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-semibold text-sm rounded-full transition-all duration-300 transform hover:scale-[1.03]"
               >
                 <span>Start Learning Today</span>
-                <ArrowRight className="w-6 h-6" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
 
               <Link
                 href="/catalog"
-                className="inline-flex items-center space-x-2 px-10 py-5 bg-white/10 hover:bg-white/20 backdrop-blur-md border-2 border-white/30 text-white font-bold text-xl rounded-full transition-all duration-300"
+                className="inline-flex items-center space-x-2 px-10 py-4 border border-white/[0.08] text-white/50 hover:text-white hover:bg-white/[0.05] rounded-full transition-all duration-300 font-semibold text-sm"
               >
                 <span>Explore Classes</span>
               </Link>
@@ -393,4 +613,3 @@ export default function AboutPage() {
     </div>
   );
 }
-

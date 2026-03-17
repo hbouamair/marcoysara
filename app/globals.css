@@ -4,13 +4,8 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
   }
 
   * {
@@ -20,6 +15,8 @@
   body {
     @apply bg-black text-white;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html {
@@ -27,17 +24,16 @@
     overflow-x: hidden;
   }
 
-  /* Responsive typography */
-  @media (max-width: 640px) {
-    html {
-      font-size: 14px;
-    }
+  ::selection {
+    background: rgba(217, 119, 6, 0.4);
+    color: #fff;
   }
 
+  @media (max-width: 640px) {
+    html { font-size: 14px; }
+  }
   @media (min-width: 641px) and (max-width: 1024px) {
-    html {
-      font-size: 15px;
-    }
+    html { font-size: 15px; }
   }
 }
 
@@ -61,24 +57,31 @@
                 0 0 40px rgba(251, 191, 36, 0.3),
                 0 0 60px rgba(251, 191, 36, 0.1);
   }
+
+  .noise::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    animation: grain 8s steps(10) infinite;
+  }
 }
 
-/* Custom scrollbar - Ultra Slim & Elegant */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 4px;
 }
-
 ::-webkit-scrollbar-track {
   background: #000;
 }
-
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #fbbf24, #d97706);
   border-radius: 10px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #fcd34d, #f59e0b);
 }
-
-
